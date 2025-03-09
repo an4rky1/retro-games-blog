@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { db } from "@/db"
 import { posts } from "@/db/schema"
 import { getSession } from "@/lib/auth"
-import { eq } from "drizzle-orm"
+import { eq, desc } from "drizzle-orm"
 
 export async function GET(req: NextRequest) {
   try {
@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
     const page = parseInt(searchParams.get("page") || "1")
     const limit = parseInt(searchParams.get("limit") || "10")
     
-    let query = db.select().from(posts)
+    let query = db.select().from(posts).orderBy(desc(posts.createdAt))
     
     if (published === "true") {
       query = query.where(eq(posts.published, true))

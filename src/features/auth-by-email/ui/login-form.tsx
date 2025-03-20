@@ -2,8 +2,13 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
 import { authApi } from "../api/auth-api"
 import { loginSchema, type LoginInput } from "../model/auth-schema"
+import { Input } from "@/shared/ui/input"
+import { Label } from "@/shared/ui/label"
+import { Button } from "@/shared/ui/button"
+import { Alert, AlertDescription } from "@/shared/ui/alert"
 
 export function LoginForm() {
   const [formData, setFormData] = useState<LoginInput>({ email: "", password: "" })
@@ -38,40 +43,45 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {errors.root && (
-        <div className="p-3 bg-red-100 text-red-700 rounded">{errors.root}</div>
+        <Alert variant="destructive">
+          <AlertDescription>{errors.root}</AlertDescription>
+        </Alert>
       )}
       
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium">Email</label>
-        <input
+      <div className="space-y-2">
+        <Label htmlFor="email">Email</Label>
+        <Input
           id="email"
           type="email"
+          placeholder="you@example.com"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full px-3 py-2 border rounded mt-1"
+          className={errors.email ? "border-destructive" : ""}
         />
-        {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+        {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
       </div>
       
-      <div>
-        <label htmlFor="password" className="block text-sm font-medium">Password</label>
-        <input
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <Label htmlFor="password">Password</Label>
+          <Link href="/forgot-password" className="text-sm text-primary hover:underline">
+            Forgot password?
+          </Link>
+        </div>
+        <Input
           id="password"
           type="password"
+          placeholder="••••••••"
           value={formData.password}
           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-          className="w-full px-3 py-2 border rounded mt-1"
+          className={errors.password ? "border-destructive" : ""}
         />
-        {errors.password && <p className="text-red-500 text-sm">{errors.password}</p>}
+        {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
       </div>
       
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-      >
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? "Signing in..." : "Sign In"}
-      </button>
+      </Button>
     </form>
   )
 }

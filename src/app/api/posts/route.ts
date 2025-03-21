@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
     
     return NextResponse.json({
       posts: paginatedPosts,
-      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) || 1 },
     })
   } catch (error) {
     console.error("Get posts error:", error)

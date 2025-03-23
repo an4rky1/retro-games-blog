@@ -2,30 +2,32 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { Input } from "@/shared/ui/input"
+import { Button } from "@/shared/ui/button"
 
 export function SearchBar() {
   const [query, setQuery] = useState("")
   const router = useRouter()
-  
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (query.trim()) {
       router.push(`/search?q=${encodeURIComponent(query)}`)
     }
   }
-  
+
   return (
     <form onSubmit={handleSubmit} className="flex gap-2">
-      <input
+      <Input
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search posts..."
-        className="flex-1 px-4 py-2 border rounded-lg"
+        className="flex-1 bg-white/90"
       />
-      <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded-lg">
+      <Button type="submit" variant="secondary">
         Search
-      </button>
+      </Button>
     </form>
   )
 }

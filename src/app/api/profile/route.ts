@@ -10,16 +10,16 @@ export async function GET() {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
-    
+
     const user = await db.select()
       .from(users)
-      .where(eq(users.id, session.userId))
+      .where(eq(users.id, session.userId as number))
       .limit(1)
-    
+
     if (!user.length) {
       return NextResponse.json({ error: "User not found" }, { status: 404 })
     }
-    
+
     const { password, ...userData } = user[0]
     return NextResponse.json({ user: userData })
   } catch (error) {
@@ -34,15 +34,15 @@ export async function PUT(req: NextRequest) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
-    
+
     const body = await req.json()
     const { name } = body
-    
+
     const updated = await db.update(users)
       .set({ name, updatedAt: new Date() })
-      .where(eq(users.id, session.userId))
+      .where(eq(users.id, session.userId as number))
       .returning()
-    
+
     const { password, ...userData } = updated[0]
     return NextResponse.json({ user: userData })
   } catch (error) {

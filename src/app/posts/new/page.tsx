@@ -58,7 +58,7 @@ export default function NewPostPage() {
           </div>
           
           {error && (
-            <Alert variant="destructive" className="mb-6">
+            <Alert className="mb-6 border-destructive text-destructive">
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
@@ -109,7 +109,7 @@ export default function NewPostPage() {
               <Button type="submit" disabled={loading} size="lg">
                 {loading ? "Publishing..." : published ? "Publish Post" : "Save Draft"}
               </Button>
-              <Button type="button" variant="outline" size="lg" onClick={() => router.back()}>
+              <Button type="button" variant="secondary" size="lg" onClick={() => router.back()}>
                 Cancel
               </Button>
             </div>

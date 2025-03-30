@@ -56,7 +56,7 @@ export function Header() {
                         {user.name?.[0]?.toUpperCase() || user.email[0].toUpperCase()}
                       </div>
                     </Link>
-                    <Button variant="outline" size="sm" onClick={handleLogout}>
+                    <Button variant="secondary" size="sm" onClick={handleLogout}>
                       Logout
                     </Button>
                   </div>
@@ -64,7 +64,7 @@ export function Header() {
               ) : (
                 <div className="flex items-center gap-2">
                   <Link href="/login">
-                    <Button variant="ghost" size="sm">Sign In</Button>
+                    <Button variant="secondary" size="sm">Sign In</Button>
                   </Link>
                   <Link href="/register">
                     <Button size="sm">Sign Up</Button>

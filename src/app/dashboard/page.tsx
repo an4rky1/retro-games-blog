@@ -2,10 +2,19 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Post } from "@/entities/post"
 import { Header } from "@/widgets/header"
 import { Button } from "@/shared/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card"
+
+interface Post {
+  id: number
+  title: string
+  content: string
+  published: boolean
+  userId: number | null
+  createdAt: Date | null
+  updatedAt: Date | null
+}
 
 export default function DashboardPage() {
   const [posts, setPosts] = useState<Post[]>([])

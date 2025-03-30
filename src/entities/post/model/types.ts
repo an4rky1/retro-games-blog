@@ -1,12 +1,14 @@
-import { User } from "@/entities/user"
-
 export interface Post {
   id: number
   title: string
   content: string
   published: boolean
   userId: number | null
-  author?: User
+  author?: {
+    id: number
+    email: string
+    name: string | null
+  }
   createdAt: Date | null
   updatedAt: Date | null
 }

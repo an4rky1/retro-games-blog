@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
 import { authApi } from "../api/auth-api"
 import { registerSchema, type RegisterInput } from "../model/auth-schema"
 import { Input } from "@/shared/ui/input"
@@ -42,7 +43,7 @@ export function RegisterForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {errors.root && (
-        <Alert variant="destructive">
+        <Alert className="border-destructive text-destructive">
           <AlertDescription>{errors.root}</AlertDescription>
         </Alert>
       )}

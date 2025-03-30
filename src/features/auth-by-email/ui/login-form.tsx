@@ -43,7 +43,7 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {errors.root && (
-        <Alert variant="destructive">
+        <Alert className="border-destructive text-destructive">
           <AlertDescription>{errors.root}</AlertDescription>
         </Alert>
       )}

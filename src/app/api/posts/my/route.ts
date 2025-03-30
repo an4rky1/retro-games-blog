@@ -10,12 +10,12 @@ export async function GET() {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
-    
+
     const userPosts = await db.select()
       .from(posts)
-      .where(eq(posts.userId, session.userId))
+      .where(eq(posts.userId, session.userId as number))
       .orderBy(desc(posts.createdAt))
-    
+
     return NextResponse.json({ posts: userPosts })
   } catch (error) {
     console.error("Get my posts error:", error)

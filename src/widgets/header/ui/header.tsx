@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { motion } from "framer-motion"
 import { Button } from "@/shared/ui/button"
 
 interface User {
@@ -39,70 +40,97 @@ export function Header() {
   }
   
   return (
-    <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-      scrolled 
-        ? 'bg-background/80 backdrop-blur-xl border-b shadow-lg' 
-        : 'bg-transparent border-b border-transparent'
-    }`}>
-      <div className="container mx-auto px-4">
+    <motion.header 
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className={`sticky top-0 z-50 w-full transition-all duration-500 ${
+        scrolled 
+          ? 'bg-background/80 backdrop-blur-xl border-b shadow-lg' 
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
+      <div className="container-symmetric">
         <div className="h-20 flex items-center justify-between">
-          {/* Logo */}
+          {/* Logo - Left aligned */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+            <motion.div 
+              whileHover={{ scale: 1.1, rotate: 5 }}
+              transition={{ type: "spring", stiffness: 400 }}
+              className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-lg"
+            >
               <svg className="w-6 h-6 text-primary-foreground" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
               </svg>
-            </div>
+            </motion.div>
             <span className="text-xl font-bold gradient-text">Blog Platform</span>
           </Link>
           
-          {/* Navigation */}
-          <nav className="flex items-center gap-3">
+          {/* Navigation - Right aligned */}
+          <motion.nav 
+            className="flex items-center gap-3"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
+          >
             {!loading && (
               <>
                 {user ? (
                   <div className="flex items-center gap-3">
                     <Link href="/dashboard">
-                      <Button variant="secondary" size="sm" className="rounded-xl">
-                        Dashboard
-                      </Button>
+                      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                        <Button variant="secondary" size="sm" className="rounded-xl">
+                          Dashboard
+                        </Button>
+                      </motion.div>
                     </Link>
                     <Link href="/posts/new">
-                      <Button className="rounded-xl bg-primary hover:bg-primary/90">
-                        <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                        </svg>
-                        Write
-                      </Button>
+                      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                        <Button className="rounded-xl bg-primary hover:bg-primary/90 shadow-md">
+                          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                          </svg>
+                          Write
+                        </Button>
+                      </motion.div>
                     </Link>
                     <Link href="/profile">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-primary-foreground font-bold shadow-lg cursor-pointer hover:scale-110 transition-transform">
+                      <motion.div 
+                        whileHover={{ scale: 1.1 }}
+                        className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-primary-foreground font-bold shadow-lg cursor-pointer"
+                      >
                         {user.name?.[0]?.toUpperCase() || user.email[0].toUpperCase()}
-                      </div>
+                      </motion.div>
                     </Link>
-                    <Button variant="ghost" size="sm" onClick={handleLogout} className="rounded-xl">
-                      Logout
-                    </Button>
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Button variant="ghost" size="sm" onClick={handleLogout} className="rounded-xl">
+                        Logout
+                      </Button>
+                    </motion.div>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
                     <Link href="/login">
-                      <Button variant="ghost" size="sm" className="rounded-xl">
-                        Sign In
-                      </Button>
+                      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                        <Button variant="ghost" size="sm" className="rounded-xl">
+                          Sign In
+                        </Button>
+                      </motion.div>
                     </Link>
                     <Link href="/register">
-                      <Button className="rounded-xl bg-primary hover:bg-primary/90 shadow-lg hover:shadow-glow">
-                        Get Started
-                      </Button>
+                      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                        <Button className="rounded-xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/30">
+                          Get Started
+                        </Button>
+                      </motion.div>
                     </Link>
                   </div>
                 )}
               </>
             )}
-          </nav>
+          </motion.nav>
         </div>
       </div>
-    </header>
+    </motion.header>
   )
 }

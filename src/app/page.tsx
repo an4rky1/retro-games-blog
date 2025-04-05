@@ -94,15 +94,15 @@ export default function HomePage() {
               <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-24 pt-12 border-t border-border/50">
                 <div className="text-center">
                   <div className="text-4xl sm:text-5xl font-black gradient-text mb-2">10K+</div>
-                  <div className="text-sm text-muted-foreground font-medium">Active Writers</div>
+                  <div className="text-sm text-foreground/60 font-medium">Active Writers</div>
                 </div>
                 <div className="text-center">
                   <div className="text-4xl sm:text-5xl font-black gradient-text mb-2">50K+</div>
-                  <div className="text-sm text-muted-foreground font-medium">Articles</div>
+                  <div className="text-sm text-foreground/60 font-medium">Articles</div>
                 </div>
                 <div className="text-center">
                   <div className="text-4xl sm:text-5xl font-black gradient-text mb-2">100K+</div>
-                  <div className="text-sm text-muted-foreground font-medium">Readers</div>
+                  <div className="text-sm text-foreground/60 font-medium">Readers</div>
                 </div>
               </div>
             </FadeIn>
@@ -129,7 +129,7 @@ export default function HomePage() {
             <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
               {/* Feature 1 */}
               <motion.div variants={listItemVariants}>
-                <Link href="/posts" className="group relative p-8 rounded-3xl bg-white border border-border/50 hover:border-primary/50 transition-all duration-500 card-hover overflow-hidden h-full flex flex-col">
+                <Link href="/posts" className="group relative p-8 rounded-3xl bg-card border border-border shadow-sm hover:border-primary/50 transition-all duration-500 card-hover overflow-hidden h-full flex flex-col">
                   <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   <div className="relative flex-1 flex flex-col">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-indigo-500/30">
@@ -138,7 +138,7 @@ export default function HomePage() {
                       </svg>
                     </div>
                     <h3 className="text-2xl font-bold mb-3">Read Articles</h3>
-                    <p className="text-muted-foreground leading-relaxed flex-1">
+                    <p className="text-foreground/80 leading-relaxed flex-1">
                       Discover thousands of thoughtfully crafted articles on diverse topics from our global community.
                     </p>
                   </div>
@@ -147,7 +147,7 @@ export default function HomePage() {
               
               {/* Feature 2 */}
               <motion.div variants={listItemVariants}>
-                <Link href="/register" className="group relative p-8 rounded-3xl bg-white border border-border/50 hover:border-primary/50 transition-all duration-500 card-hover overflow-hidden h-full flex flex-col">
+                <Link href="/register" className="group relative p-8 rounded-3xl bg-card border border-border shadow-sm hover:border-primary/50 transition-all duration-500 card-hover overflow-hidden h-full flex flex-col">
                   <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   <div className="relative flex-1 flex flex-col">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-pink-500/30">
@@ -156,7 +156,7 @@ export default function HomePage() {
                       </svg>
                     </div>
                     <h3 className="text-2xl font-bold mb-3">Write Stories</h3>
-                    <p className="text-muted-foreground leading-relaxed flex-1">
+                    <p className="text-foreground/80 leading-relaxed flex-1">
                       Share your knowledge, experiences, and unique perspective with readers who appreciate your voice.
                     </p>
                   </div>
@@ -165,7 +165,7 @@ export default function HomePage() {
               
               {/* Feature 3 */}
               <motion.div variants={listItemVariants}>
-                <Link href="/about" className="group relative p-8 rounded-3xl bg-white border border-border/50 hover:border-primary/50 transition-all duration-500 card-hover overflow-hidden h-full flex flex-col">
+                <Link href="/about" className="group relative p-8 rounded-3xl bg-card border border-border shadow-sm hover:border-primary/50 transition-all duration-500 card-hover overflow-hidden h-full flex flex-col">
                   <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   <div className="relative flex-1 flex flex-col">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-amber-500/30">
@@ -174,7 +174,7 @@ export default function HomePage() {
                       </svg>
                     </div>
                     <h3 className="text-2xl font-bold mb-3">Join Community</h3>
-                    <p className="text-muted-foreground leading-relaxed flex-1">
+                    <p className="text-foreground/80 leading-relaxed flex-1">
                       Connect with like-minded creators, get feedback, and grow your audience organically.
                     </p>
                   </div>
@@ -209,7 +209,7 @@ export default function HomePage() {
                 <motion.article 
                   key={i} 
                   variants={listItemVariants}
-                  className="group rounded-3xl overflow-hidden bg-white border border-border/50 card-hover flex flex-col h-full"
+                  className="group rounded-3xl overflow-hidden bg-card border border-border shadow-sm card-hover flex flex-col h-full"
                 >
                   <div className={`h-52 bg-gradient-to-br relative overflow-hidden ${
                     i % 6 === 0 ? 'from-indigo-400 via-purple-400 to-pink-400' : 
@@ -230,7 +230,7 @@ export default function HomePage() {
                     <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
                       Sample Post Title That Shows The Beauty Of Typography
                     </h3>
-                    <p className="text-muted-foreground text-sm line-clamp-3 mb-4 leading-relaxed flex-1">
+                    <p className="text-foreground/70 text-sm line-clamp-3 mb-4 leading-relaxed flex-1">
                       This is a preview of the post content. Discover insights, tutorials, and thought-provoking ideas...
                     </p>
                     <div className="flex items-center gap-3 pt-4 border-t border-border/50">
@@ -302,7 +302,7 @@ export default function HomePage() {
                 </div>
                 <span className="text-xl font-bold">Blog Platform</span>
               </Link>
-              <p className="text-muted-foreground mb-6 max-w-xs">
+              <p className="text-foreground/70 mb-6 max-w-xs">
                 A modern platform for writers and readers to connect, share, and discover amazing stories.
               </p>
               <div className="flex gap-3">
@@ -324,7 +324,7 @@ export default function HomePage() {
             ].map((column) => (
               <div key={column.title}>
                 <h4 className="font-semibold mb-4">{column.title}</h4>
-                <ul className="space-y-3 text-sm text-muted-foreground">
+                <ul className="space-y-3 text-sm text-foreground/70">
                   {column.links.map((link) => (
                     <li key={link}>
                       <Link href={`/${link.toLowerCase()}`} className="hover:text-primary transition-colors">
@@ -338,10 +338,10 @@ export default function HomePage() {
           </div>
           
           <div className="border-t pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-foreground/70">
               © 2026 Blog Platform. Crafted with ❤️ using Next.js & Drizzle.
             </p>
-            <div className="flex gap-6 text-sm text-muted-foreground">
+            <div className="flex gap-6 text-sm text-foreground/70">
               <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
               <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
               <Link href="/cookies" className="hover:text-primary transition-colors">Cookies</Link>

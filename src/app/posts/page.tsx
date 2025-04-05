@@ -122,7 +122,7 @@ export default function PostsPage() {
                           <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
                             {post.title}
                           </h3>
-                          <p className="text-muted-foreground text-sm line-clamp-3 mb-4 leading-relaxed flex-1">
+                          <p className="text-foreground/70 text-sm line-clamp-3 mb-4 leading-relaxed flex-1">
                             {post.content}
                           </p>
                           <div className="flex items-center gap-3 pt-4 border-t border-border/50">

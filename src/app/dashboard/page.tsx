@@ -138,7 +138,7 @@ export default function DashboardPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                   </svg>
                   <h3 className="text-lg font-medium mb-2">No posts yet</h3>
-                  <p className="text-muted-foreground mb-4">Start sharing your thoughts with the world!</p>
+                  <p className="text-foreground/70 mb-4">Start sharing your thoughts with the world!</p>
                   <Link href="/posts/new">
                     <Button>Create Your First Post</Button>
                   </Link>
@@ -158,7 +158,7 @@ export default function DashboardPage() {
                             {post.published ? "Published" : "Draft"}
                           </span>
                         </div>
-                        <p className="text-sm text-muted-foreground line-clamp-1">
+                        <p className="text-sm text-foreground/70 line-clamp-1">
                           {post.content}
                         </p>
                       </div>

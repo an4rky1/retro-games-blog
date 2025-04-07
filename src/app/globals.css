@@ -233,3 +233,12 @@
   background-color: hsl(var(--card));
   color: hsl(var(--card-foreground));
 }
+
+/* Hide floating dots / back to top buttons */
+[class*="scroll-to-top"],
+[class*="back-to-top"],
+[class*="totop"],
+button[aria-label*="scroll"],
+button[aria-label*="top"] {
+  display: none !important;
+}

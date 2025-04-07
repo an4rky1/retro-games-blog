@@ -46,13 +46,13 @@ export default function HomePage() {
               <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight mb-8 leading-[1.1]">
                 <span className="gradient-text">Share Your Story</span>
                 <br className="hidden sm:block" />
-                <span className="text-foreground">With The World</span>
+                <span className="text-slate-900">With The World</span>
               </h1>
             </SlideUp>
             
             {/* Subtitle - Centered, balanced */}
             <SlideUp delay={0.3}>
-              <p className="text-lg sm:text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-lg sm:text-xl text-slate-600 mb-12 max-w-3xl mx-auto leading-relaxed">
                 A beautifully crafted platform for thinkers, creators, and storytellers. 
                 Join a community of passionate writers sharing ideas that matter.
               </p>
@@ -94,15 +94,15 @@ export default function HomePage() {
               <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-24 pt-12 border-t border-border/50">
                 <div className="text-center">
                   <div className="text-4xl sm:text-5xl font-black gradient-text mb-2">10K+</div>
-                  <div className="text-sm text-foreground/60 font-medium">Active Writers</div>
+                  <div className="text-sm text-slate-600 font-medium">Active Writers</div>
                 </div>
                 <div className="text-center">
                   <div className="text-4xl sm:text-5xl font-black gradient-text mb-2">50K+</div>
-                  <div className="text-sm text-foreground/60 font-medium">Articles</div>
+                  <div className="text-sm text-slate-600 font-medium">Articles</div>
                 </div>
                 <div className="text-center">
                   <div className="text-4xl sm:text-5xl font-black gradient-text mb-2">100K+</div>
-                  <div className="text-sm text-foreground/60 font-medium">Readers</div>
+                  <div className="text-sm text-slate-600 font-medium">Readers</div>
                 </div>
               </div>
             </FadeIn>
@@ -111,7 +111,7 @@ export default function HomePage() {
       </section>
 
       {/* Features Section - Symmetric 3-column grid */}
-      <section className="py-24 bg-gradient-to-b from-white via-indigo-50/50 to-white">
+      <section className="py-24 bg-gradient-to-b from-slate-50 via-white to-white">
         <div className="container-symmetric">
           <FadeIn>
             <div className="text-center mb-16 max-w-3xl mx-auto">
@@ -119,7 +119,7 @@ export default function HomePage() {
                 Everything You Need to{" "}
                 <span className="gradient-text">Create & Share</span>
               </h2>
-              <p className="text-lg text-muted-foreground">
+              <p className="text-lg text-slate-600">
                 Powerful features wrapped in a beautiful, intuitive interface
               </p>
             </div>
@@ -138,7 +138,7 @@ export default function HomePage() {
                       </svg>
                     </div>
                     <h3 className="text-2xl font-bold mb-3">Read Articles</h3>
-                    <p className="text-foreground/80 leading-relaxed flex-1">
+                    <p className="text-slate-800 leading-relaxed flex-1">
                       Discover thousands of thoughtfully crafted articles on diverse topics from our global community.
                     </p>
                   </div>
@@ -156,7 +156,7 @@ export default function HomePage() {
                       </svg>
                     </div>
                     <h3 className="text-2xl font-bold mb-3">Write Stories</h3>
-                    <p className="text-foreground/80 leading-relaxed flex-1">
+                    <p className="text-slate-800 leading-relaxed flex-1">
                       Share your knowledge, experiences, and unique perspective with readers who appreciate your voice.
                     </p>
                   </div>
@@ -174,7 +174,7 @@ export default function HomePage() {
                       </svg>
                     </div>
                     <h3 className="text-2xl font-bold mb-3">Join Community</h3>
-                    <p className="text-foreground/80 leading-relaxed flex-1">
+                    <p className="text-slate-800 leading-relaxed flex-1">
                       Connect with like-minded creators, get feedback, and grow your audience organically.
                     </p>
                   </div>
@@ -192,7 +192,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row justify-between items-end mb-12 gap-4">
               <div>
                 <h2 className="text-4xl font-bold mb-2">Latest Stories</h2>
-                <p className="text-muted-foreground">Fresh perspectives from our community</p>
+                <p className="text-slate-600">Fresh perspectives from our community</p>
               </div>
               <Link href="/posts" className="group inline-flex items-center text-primary font-semibold hover:gap-2 transition-all">
                 View all posts
@@ -222,7 +222,7 @@ export default function HomePage() {
                     <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"></div>
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
+                    <div className="flex items-center gap-3 text-xs text-slate-600 mb-4">
                       <span className="px-3 py-1 rounded-full bg-primary/10 text-primary font-medium">Technology</span>
                       <span>·</span>
                       <span>Feb 28, 2026</span>
@@ -230,7 +230,7 @@ export default function HomePage() {
                     <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
                       Sample Post Title That Shows The Beauty Of Typography
                     </h3>
-                    <p className="text-foreground/70 text-sm line-clamp-3 mb-4 leading-relaxed flex-1">
+                    <p className="text-slate-700 text-sm line-clamp-3 mb-4 leading-relaxed flex-1">
                       This is a preview of the post content. Discover insights, tutorials, and thought-provoking ideas...
                     </p>
                     <div className="flex items-center gap-3 pt-4 border-t border-border/50">
@@ -239,7 +239,7 @@ export default function HomePage() {
                       </div>
                       <div>
                         <div className="text-sm font-medium">Author Name</div>
-                        <div className="text-xs text-muted-foreground">5 min read</div>
+                        <div className="text-xs text-slate-600">5 min read</div>
                       </div>
                     </div>
                   </div>
@@ -302,7 +302,7 @@ export default function HomePage() {
                 </div>
                 <span className="text-xl font-bold">Blog Platform</span>
               </Link>
-              <p className="text-foreground/70 mb-6 max-w-xs">
+              <p className="text-slate-700 mb-6 max-w-xs">
                 A modern platform for writers and readers to connect, share, and discover amazing stories.
               </p>
               <div className="flex gap-3">
@@ -324,7 +324,7 @@ export default function HomePage() {
             ].map((column) => (
               <div key={column.title}>
                 <h4 className="font-semibold mb-4">{column.title}</h4>
-                <ul className="space-y-3 text-sm text-foreground/70">
+                <ul className="space-y-3 text-sm text-slate-700">
                   {column.links.map((link) => (
                     <li key={link}>
                       <Link href={`/${link.toLowerCase()}`} className="hover:text-primary transition-colors">
@@ -338,10 +338,10 @@ export default function HomePage() {
           </div>
           
           <div className="border-t pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-foreground/70">
+            <p className="text-sm text-slate-700">
               © 2026 Blog Platform. Crafted with ❤️ using Next.js & Drizzle.
             </p>
-            <div className="flex gap-6 text-sm text-foreground/70">
+            <div className="flex gap-6 text-sm text-slate-700">
               <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
               <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
               <Link href="/cookies" className="hover:text-primary transition-colors">Cookies</Link>

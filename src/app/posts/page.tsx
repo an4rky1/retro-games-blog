@@ -25,14 +25,18 @@ export default function PostsPage() {
     setLoading(true)
     try {
       const res = await fetch(`/api/posts?page=${pageNum}&limit=6&published=true`)
-      const data = await res.json()
-      setData(data)
+      const result = await res.json()
+      setData(result)
     } catch (error) {
       console.error("Failed to fetch posts:", error)
+      setData({ posts: [], pagination: { page: 1, limit: 6, total: 0, pages: 0 } })
     } finally {
       setLoading(false)
     }
   }
+  
+  const posts = data?.posts || []
+  const pages = data?.pagination?.pages || 0
   
   return (
     <PageTransition className="min-h-screen flex flex-col bg-gradient-to-b from-white via-indigo-50/30 to-white">
@@ -48,10 +52,10 @@ export default function PostsPage() {
               transition={{ duration: 0.5 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-                <span className="gradient-text">All Posts</span>
+              <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-foreground">
+                All Posts
               </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
                 Discover stories, thinking, and expertise from writers on any topic.
               </p>
             </motion.div>
@@ -69,13 +73,28 @@ export default function PostsPage() {
                   </div>
                 ))}
               </div>
-            ) : data?.posts.length === 0 ? (
+            ) : posts.length === 0 ? (
               <motion.div 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="text-center py-12"
               >
-                <p className="text-muted-foreground">No posts yet. Be the first to write one!</p>
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-muted flex items-center justify-center">
+                  <svg className="w-12 h-12 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                  </svg>
+                </div>
+                <p className="text-xl font-semibold text-foreground mb-2">No posts yet</p>
+                <p className="text-foreground/60 mb-6">Be the first to write one!</p>
+                <Link href="/posts/new">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold shadow-lg hover:shadow-glow transition-all"
+                  >
+                    Create Post
+                  </motion.button>
+                </Link>
               </motion.div>
             ) : (
               <>
@@ -90,7 +109,7 @@ export default function PostsPage() {
                     }}
                     className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
                   >
-                    {data?.posts.map((post, index) => (
+                    {posts.map((post, index) => (
                       <motion.article
                         key={post.id}
                         variants={{
@@ -101,7 +120,7 @@ export default function PostsPage() {
                             transition: { duration: 0.5, ease: "easeOut" }
                           }
                         }}
-                        className="group rounded-3xl overflow-hidden bg-white border border-border/50 card-hover flex flex-col h-full"
+                        className="group rounded-3xl overflow-hidden bg-white border border-border/50 card-hover flex flex-col h-full shadow-sm hover:shadow-xl transition-all duration-500"
                       >
                         <div className={`h-52 bg-gradient-to-br relative overflow-hidden ${
                           index % 6 === 0 ? 'from-indigo-400 via-purple-400 to-pink-400' : 
@@ -114,12 +133,12 @@ export default function PostsPage() {
                           <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"></div>
                         </div>
                         <div className="p-6 flex-1 flex flex-col">
-                          <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
+                          <div className="flex items-center gap-3 text-xs text-foreground/60 mb-4">
                             <span className="px-3 py-1 rounded-full bg-primary/10 text-primary font-medium">Technology</span>
                             <span>·</span>
                             <span>{new Date(post.createdAt!).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
                           </div>
-                          <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
+                          <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors text-foreground">
                             {post.title}
                           </h3>
                           <p className="text-foreground/70 text-sm line-clamp-3 mb-4 leading-relaxed flex-1">
@@ -130,8 +149,8 @@ export default function PostsPage() {
                               A
                             </div>
                             <div>
-                              <div className="text-sm font-medium">Author</div>
-                              <div className="text-xs text-muted-foreground">5 min read</div>
+                              <div className="text-sm font-medium text-foreground">Author</div>
+                              <div className="text-xs text-foreground/60">5 min read</div>
                             </div>
                           </div>
                         </div>
@@ -141,42 +160,44 @@ export default function PostsPage() {
                 </StaggerContainer>
                 
                 {/* Pagination - Centered */}
-                <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 }}
-                  className="flex justify-center gap-4 mt-12"
-                >
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setPage(p => Math.max(1, p - 1))}
-                    disabled={page === 1}
-                    className="px-6 py-3 border-2 border-border rounded-xl hover:border-primary hover:bg-primary/5 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium"
+                {pages > 1 && (
+                  <motion.div 
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 }}
+                    className="flex justify-center gap-4 mt-12"
                   >
-                    ← Previous
-                  </motion.button>
-                  <span className="px-6 py-3 text-sm font-medium flex items-center">
-                    Page {page} of {data?.pagination.pages || 1}
-                  </span>
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setPage(p => Math.min((data?.pagination.pages || 1), p + 1))}
-                    disabled={page === (data?.pagination.pages || 1)}
-                    className="px-6 py-3 border-2 border-border rounded-xl hover:border-primary hover:bg-primary/5 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium"
-                  >
-                    Next →
-                  </motion.button>
-                </motion.div>
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setPage(p => Math.max(1, p - 1))}
+                      disabled={page === 1}
+                      className="px-6 py-3 border-2 border-border rounded-xl hover:border-primary hover:bg-primary/5 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium text-foreground"
+                    >
+                      ← Previous
+                    </motion.button>
+                    <span className="px-6 py-3 text-sm font-medium flex items-center text-foreground bg-white rounded-xl border border-border">
+                      Page {page} of {pages}
+                    </span>
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setPage(p => Math.min(pages, p + 1))}
+                      disabled={page === pages}
+                      className="px-6 py-3 border-2 border-border rounded-xl hover:border-primary hover:bg-primary/5 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium text-foreground"
+                    >
+                      Next →
+                    </motion.button>
+                  </motion.div>
+                )}
               </>
             )}
           </div>
         </div>
       </main>
       
-      <footer className="border-t py-8">
-        <div className="container-symmetric text-center text-sm text-muted-foreground">
+      <footer className="border-t py-8 bg-white/50">
+        <div className="container-symmetric text-center text-sm text-foreground/60">
           © 2026 Blog Platform. All rights reserved.
         </div>
       </footer>

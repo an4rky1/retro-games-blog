@@ -4,13 +4,13 @@
 
 :root {
   --background: 255 255 255;
-  --foreground: 15 23 42;
+  --foreground: 15 23 42; /* Slate 900 */
   --primary: 99 102 241;
   --primary-foreground: 255 255 255;
   --secondary: 241 245 249;
   --secondary-foreground: 15 23 42;
   --muted: 241 245 249;
-  --muted-foreground: 100 116 139;
+  --muted-foreground: 71 85 105; /* Slate 600 - darker for better contrast */
   --accent: 241 245 249;
   --accent-foreground: 15 23 42;
   --destructive: 239 68 68;

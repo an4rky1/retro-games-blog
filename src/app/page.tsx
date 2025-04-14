@@ -3,331 +3,313 @@
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { Header } from "@/widgets/header"
-import { SearchBar } from "@/features/search"
-import { 
-  PageTransition, 
-  FadeIn, 
-  SlideUp, 
-  StaggerContainer,
-  staggerContainer,
-  listItemVariants 
-} from "@/shared/ui/page-transition"
 
 export default function HomePage() {
   return (
-    <PageTransition className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
       <Header />
       
-      {/* Hero Section - Perfectly Symmetric */}
-      <section className="relative overflow-hidden py-24 sm:py-32 lg:py-40">
-        {/* Symmetric background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-indigo-50 via-white to-white"></div>
+      {/* Hero Section - Retro Style */}
+      <section className="relative py-20 scanline overflow-hidden">
+        {/* Pixel stars background */}
+        <div className="absolute inset-0 overflow-hidden">
+          {[...Array(50)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-1 h-1 bg-[rgb(var(--foreground))]"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+              animate={{
+                opacity: [0.2, 1, 0.2],
+              }}
+              transition={{
+                duration: 2 + Math.random() * 2,
+                repeat: Infinity,
+                delay: Math.random() * 2,
+              }}
+            />
+          ))}
+        </div>
         
-        {/* Symmetric decorative orbs */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-200/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float"></div>
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-purple-200/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float-delayed"></div>
-        <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-200/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float"></div>
-        
-        <div className="container-symmetric relative z-10">
-          <div className="max-w-6xl mx-auto text-center">
-            {/* Badge - Centered */}
-            <FadeIn delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-10 mx-auto">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-                </span>
-                Welcome to the future of blogging
-              </div>
-            </FadeIn>
-            
-            {/* Main heading - Symmetric typography */}
-            <SlideUp delay={0.2}>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight mb-8 leading-[1.1]">
-                <span className="gradient-text">Share Your Story</span>
-                <br className="hidden sm:block" />
-                <span className="text-slate-900">With The World</span>
+        <div className="container-retro relative z-10">
+          <div className="text-center">
+            {/* Animated pixel art logo */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="mb-8"
+            >
+              <div className="text-6xl mb-4">🕹️</div>
+              <h1 className="text-3xl sm:text-4xl font-bold text-[rgb(var(--accent))] text-glow mb-4">
+                RETRO GAMING BLOG
               </h1>
-            </SlideUp>
-            
-            {/* Subtitle - Centered, balanced */}
-            <SlideUp delay={0.3}>
-              <p className="text-lg sm:text-xl text-slate-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-                A beautifully crafted platform for thinkers, creators, and storytellers. 
-                Join a community of passionate writers sharing ideas that matter.
+              <p className="text-[rgb(var(--muted-foreground))] text-sm mb-8 max-w-2xl mx-auto leading-loose">
+                RELIVE THE GOLDEN AGE OF GAMING
+                <br />
+                NES • SNES • SEGA • ARCADE
               </p>
-            </SlideUp>
+            </motion.div>
             
-            {/* CTA Buttons - Symmetric layout */}
-            <SlideUp delay={0.4}>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-                <Link
-                  href="/register"
-                  className="group inline-flex items-center justify-center px-10 py-4.5 text-base font-semibold text-primary-foreground bg-primary rounded-2xl hover:bg-primary/90 transition-all duration-300 shadow-glow hover:shadow-glow-lg hover:scale-105 button-press min-w-[200px]"
-                >
-                  Start Writing Free
-                  <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </Link>
-                <Link
-                  href="/posts"
-                  className="group inline-flex items-center justify-center px-10 py-4.5 text-base font-semibold text-foreground bg-white rounded-2xl hover:bg-gray-50 transition-all duration-300 border-2 border-border hover:border-primary/50 hover:scale-105 button-press min-w-[200px] shadow-sm"
-                >
-                  Explore Posts
-                  <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-              </div>
-            </SlideUp>
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+            >
+              <Link href="/posts">
+                <button className="nes-btn nes-btn-primary text-sm">
+                  ▶️ BROWSE GAMES
+                </button>
+              </Link>
+              <Link href="/register">
+                <button className="nes-btn nes-btn-success text-sm">
+                  🎮 JOIN THE QUEST
+                </button>
+              </Link>
+            </motion.div>
             
-            {/* Search - Centered */}
-            <SlideUp delay={0.5}>
-              <div className="max-w-2xl mx-auto">
-                <SearchBar />
+            {/* Stats */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+              className="grid grid-cols-3 gap-8 max-w-2xl mx-auto pt-12"
+            >
+              <div>
+                <div className="text-2xl font-bold text-[rgb(var(--primary))] text-glow mb-2">100+</div>
+                <div className="text-[8px] text-[rgb(var(--muted-foreground))]">GAMES REVIEWED</div>
               </div>
-            </SlideUp>
-            
-            {/* Stats - Symmetric grid */}
-            <FadeIn delay={0.6}>
-              <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-24 pt-12 border-t border-border/50">
-                <div className="text-center">
-                  <div className="text-4xl sm:text-5xl font-black gradient-text mb-2">10K+</div>
-                  <div className="text-sm text-slate-600 font-medium">Active Writers</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-4xl sm:text-5xl font-black gradient-text mb-2">50K+</div>
-                  <div className="text-sm text-slate-600 font-medium">Articles</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-4xl sm:text-5xl font-black gradient-text mb-2">100K+</div>
-                  <div className="text-sm text-slate-600 font-medium">Readers</div>
-                </div>
+              <div>
+                <div className="text-2xl font-bold text-[rgb(var(--secondary))] text-glow mb-2">500+</div>
+                <div className="text-[8px] text-[rgb(var(--muted-foreground))]">ARTICLES</div>
               </div>
-            </FadeIn>
+              <div>
+                <div className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-2">1000+</div>
+                <div className="text-[8px] text-[rgb(var(--muted-foreground))]">PLAYERS</div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Features Section - Symmetric 3-column grid */}
-      <section className="py-24 bg-gradient-to-b from-slate-50 via-white to-white">
-        <div className="container-symmetric">
-          <FadeIn>
-            <div className="text-center mb-16 max-w-3xl mx-auto">
-              <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-                Everything You Need to{" "}
-                <span className="gradient-text">Create & Share</span>
+      {/* Pixel Divider */}
+      <div className="pixel-divider"></div>
+
+      {/* Features Section */}
+      <section className="py-16 bg-[rgb(var(--muted))]">
+        <div className="container-retro">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-xl font-bold text-[rgb(var(--foreground))] mb-4">
+              CHOOSE YOUR QUEST
+            </h2>
+            <p className="text-[rgb(var(--muted-foreground))] text-xs">
+              EXPLORE THE WORLD OF RETRO GAMING
+            </p>
+          </motion.div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Feature 1 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+            >
+              <Link href="/posts" className="pixel-card p-6 block hover:scale-105 transition-transform">
+                <div className="text-4xl mb-4 text-center">📖</div>
+                <h3 className="text-sm font-bold text-[rgb(var(--accent))] mb-3 text-center">
+                  READ REVIEWS
+                </h3>
+                <p className="text-[8px] text-[rgb(var(--muted-foreground))] text-center leading-loose">
+                  DEEP DIVES INTO CLASSIC GAMES
+                  <br />
+                  FROM THE 8-BIT ERA
+                </p>
+              </Link>
+            </motion.div>
+            
+            {/* Feature 2 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+            >
+              <Link href="/register" className="pixel-card p-6 block hover:scale-105 transition-transform">
+                <div className="text-4xl mb-4 text-center">✍️</div>
+                <h3 className="text-sm font-bold text-[rgb(var(--secondary))] mb-3 text-center">
+                  WRITE ARTICLES
+                </h3>
+                <p className="text-[8px] text-[rgb(var(--muted-foreground))] text-center leading-loose">
+                  SHARE YOUR GAMING MEMORIES
+                  <br />
+                  AND HOT TAKES
+                </p>
+              </Link>
+            </motion.div>
+            
+            {/* Feature 3 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+            >
+              <Link href="/about" className="pixel-card p-6 block hover:scale-105 transition-transform">
+                <div className="text-4xl mb-4 text-center">👥</div>
+                <h3 className="text-sm font-bold text-[rgb(var(--primary))] mb-3 text-center">
+                  JOIN COMMUNITY
+                </h3>
+                <p className="text-[8px] text-[rgb(var(--muted-foreground))] text-center leading-loose">
+                  CONNECT WITH FELLOW
+                  <br />
+                  RETRO GAMERS
+                </p>
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pixel Divider */}
+      <div className="pixel-divider"></div>
+
+      {/* Recent Posts Preview */}
+      <section className="py-16">
+        <div className="container-retro">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex justify-between items-end mb-8"
+          >
+            <div>
+              <h2 className="text-xl font-bold text-[rgb(var(--foreground))]">
+                LATEST DROPS
               </h2>
-              <p className="text-lg text-slate-600">
-                Powerful features wrapped in a beautiful, intuitive interface
+              <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
+                FRESH FROM THE ARCADE
               </p>
             </div>
-          </FadeIn>
+            <Link href="/posts" className="text-[rgb(var(--accent))] text-xs hover:text-[rgb(var(--secondary))]">
+              VIEW ALL →
+            </Link>
+          </motion.div>
           
-          <StaggerContainer>
-            <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {/* Feature 1 */}
-              <motion.div variants={listItemVariants}>
-                <Link href="/posts" className="group relative p-8 rounded-3xl bg-card border border-border shadow-sm hover:border-primary/50 transition-all duration-500 card-hover overflow-hidden h-full flex flex-col">
-                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="relative flex-1 flex flex-col">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-indigo-500/30">
-                      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                      </svg>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-3">Read Articles</h3>
-                    <p className="text-slate-800 leading-relaxed flex-1">
-                      Discover thousands of thoughtfully crafted articles on diverse topics from our global community.
-                    </p>
-                  </div>
-                </Link>
-              </motion.div>
-              
-              {/* Feature 2 */}
-              <motion.div variants={listItemVariants}>
-                <Link href="/register" className="group relative p-8 rounded-3xl bg-card border border-border shadow-sm hover:border-primary/50 transition-all duration-500 card-hover overflow-hidden h-full flex flex-col">
-                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="relative flex-1 flex flex-col">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-pink-500/30">
-                      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                      </svg>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-3">Write Stories</h3>
-                    <p className="text-slate-800 leading-relaxed flex-1">
-                      Share your knowledge, experiences, and unique perspective with readers who appreciate your voice.
-                    </p>
-                  </div>
-                </Link>
-              </motion.div>
-              
-              {/* Feature 3 */}
-              <motion.div variants={listItemVariants}>
-                <Link href="/about" className="group relative p-8 rounded-3xl bg-card border border-border shadow-sm hover:border-primary/50 transition-all duration-500 card-hover overflow-hidden h-full flex flex-col">
-                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="relative flex-1 flex flex-col">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-amber-500/30">
-                      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                      </svg>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-3">Join Community</h3>
-                    <p className="text-slate-800 leading-relaxed flex-1">
-                      Connect with like-minded creators, get feedback, and grow your audience organically.
-                    </p>
-                  </div>
-                </Link>
-              </motion.div>
-            </motion.div>
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* Recent Posts - Symmetric grid */}
-      <section className="py-24">
-        <div className="container-symmetric">
-          <FadeIn>
-            <div className="flex flex-col sm:flex-row justify-between items-end mb-12 gap-4">
-              <div>
-                <h2 className="text-4xl font-bold mb-2">Latest Stories</h2>
-                <p className="text-slate-600">Fresh perspectives from our community</p>
-              </div>
-              <Link href="/posts" className="group inline-flex items-center text-primary font-semibold hover:gap-2 transition-all">
-                View all posts
-                <svg className="w-5 h-5 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-            </div>
-          </FadeIn>
-          
-          <StaggerContainer>
-            <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <motion.article 
-                  key={i} 
-                  variants={listItemVariants}
-                  className="group rounded-3xl overflow-hidden bg-card border border-border shadow-sm card-hover flex flex-col h-full"
-                >
-                  <div className={`h-52 bg-gradient-to-br relative overflow-hidden ${
-                    i % 6 === 0 ? 'from-indigo-400 via-purple-400 to-pink-400' : 
-                    i % 6 === 1 ? 'from-cyan-400 via-blue-400 to-indigo-400' : 
-                    i % 6 === 2 ? 'from-amber-400 via-orange-400 to-pink-400' :
-                    i % 6 === 3 ? 'from-emerald-400 via-teal-400 to-cyan-400' :
-                    i % 6 === 4 ? 'from-rose-400 via-pink-400 to-purple-400' :
-                    'from-violet-400 via-purple-400 to-indigo-400'
-                  }`}>
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"></div>
-                  </div>
-                  <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex items-center gap-3 text-xs text-slate-600 mb-4">
-                      <span className="px-3 py-1 rounded-full bg-primary/10 text-primary font-medium">Technology</span>
-                      <span>·</span>
-                      <span>Feb 28, 2026</span>
-                    </div>
-                    <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
-                      Sample Post Title That Shows The Beauty Of Typography
-                    </h3>
-                    <p className="text-slate-700 text-sm line-clamp-3 mb-4 leading-relaxed flex-1">
-                      This is a preview of the post content. Discover insights, tutorials, and thought-provoking ideas...
-                    </p>
-                    <div className="flex items-center gap-3 pt-4 border-t border-border/50">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-primary-foreground font-bold text-sm flex-shrink-0">
-                        A
-                      </div>
-                      <div>
-                        <div className="text-sm font-medium">Author Name</div>
-                        <div className="text-xs text-slate-600">5 min read</div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-            </motion.div>
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* CTA Section - Symmetric */}
-      <section className="py-24">
-        <div className="container-symmetric">
-          <FadeIn>
-            <div className="relative rounded-[2.5rem] overflow-hidden">
-              {/* Background gradient */}
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 animate-gradient"></div>
-              
-              {/* Symmetric decorative elements */}
-              <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl"></div>
-              <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-black/10 rounded-full blur-3xl"></div>
-              
-              <div className="relative z-10 px-8 py-20 sm:px-16 sm:py-28 text-center max-w-4xl mx-auto">
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  Ready to Start Writing?
-                </h2>
-                <p className="text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
-                  Join thousands of writers who share their stories every day. 
-                  Create your free account and start publishing in minutes.
-                </p>
-                <Link
-                  href="/register"
-                  className="group inline-flex items-center justify-center px-12 py-5 text-lg font-semibold text-primary bg-white rounded-2xl hover:bg-white/90 transition-all duration-300 shadow-2xl hover:scale-105 button-press"
-                >
-                  Create Free Account
-                  <svg className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </Link>
-                
-                <p className="text-white/60 text-sm mt-6">
-                  No credit card required · Free forever · Cancel anytime
-                </p>
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Footer - Symmetric */}
-      <footer className="border-t bg-muted/30">
-        <div className="container-symmetric py-16">
-          <div className="grid md:grid-cols-5 gap-12 mb-12">
-            <div className="md:col-span-2">
-              <Link href="/" className="inline-flex items-center gap-3 mb-6">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-lg">
-                  <svg className="w-6 h-6 text-primary-foreground" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                  </svg>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[1, 2, 3].map((i) => (
+              <motion.article
+                key={i}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="pixel-card overflow-hidden"
+              >
+                <div className={`h-40 ${
+                  i % 3 === 0 ? 'bg-[rgb(var(--primary))]' : 
+                  i % 3 === 1 ? 'bg-[rgb(var(--secondary))]' : 
+                  'bg-[rgb(var(--accent))]'
+                } flex items-center justify-center`}>
+                  <span className="text-4xl">{i % 3 === 0 ? '🎮' : i % 3 === 1 ? '🕹️' : '👾'}</span>
                 </div>
-                <span className="text-xl font-bold">Blog Platform</span>
-              </Link>
-              <p className="text-slate-700 mb-6 max-w-xs">
-                A modern platform for writers and readers to connect, share, and discover amazing stories.
-              </p>
-              <div className="flex gap-3">
-                {['twitter', 'github', 'linkedin'].map((social) => (
-                  <a key={social} href="#" className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110">
-                    <span className="sr-only">{social}</span>
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <circle cx="12" cy="12" r="4"/>
-                    </svg>
-                  </a>
-                ))}
+                <div className="p-4">
+                  <div className="flex items-center gap-2 text-[8px] text-[rgb(var(--muted-foreground))] mb-3">
+                    <span className="px-2 py-1 bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))]">
+                      REVIEW
+                    </span>
+                    <span>DEC 198{i}</span>
+                  </div>
+                  <h3 className="text-xs font-bold text-[rgb(var(--foreground))] mb-3 leading-snug">
+                    THE LEGEND OF ZELDA: A LINK TO THE PAST
+                  </h3>
+                  <p className="text-[8px] text-[rgb(var(--muted-foreground))] mb-4 leading-loose">
+                    WHY THIS SNES CLASSIC STILL HOLDS UP TODAY...
+                  </p>
+                  <div className="flex items-center gap-2 pt-3 border-t-2 border-[rgb(var(--border))]">
+                    <div className="w-8 h-8 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-[8px]">
+                      A
+                    </div>
+                    <div>
+                      <div className="text-[8px] text-[rgb(var(--foreground))]">PLAYER ONE</div>
+                      <div className="text-[6px] text-[rgb(var(--muted-foreground))]">5 MIN READ</div>
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-[rgb(var(--muted))]">
+        <div className="container-retro">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="pixel-card p-8 sm:p-12 text-center"
+          >
+            <div className="text-4xl mb-4">🎯</div>
+            <h2 className="text-xl sm:text-2xl font-bold text-[rgb(var(--foreground))] mb-4">
+              READY TO PRESS START?
+            </h2>
+            <p className="text-[rgb(var(--muted-foreground))] text-xs mb-8 max-w-xl mx-auto leading-loose">
+              JOIN OUR COMMUNITY OF RETRO GAMING ENTHUSIASTS
+              <br />
+              SHARE YOUR MEMORIES AND DISCOVER CLASSICS
+            </p>
+            <Link href="/register">
+              <button className="nes-btn nes-btn-primary text-sm">
+                CREATE FREE ACCOUNT
+              </button>
+            </Link>
+            <p className="text-[8px] text-[rgb(var(--muted-foreground))] mt-4">
+              NO CREDIT CARD REQUIRED • FREE FOREVER
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t-4 border-[rgb(var(--border))] bg-[rgb(var(--background))] py-12">
+        <div className="container-retro">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <span className="text-2xl">👾</span>
+                <span className="text-sm font-bold text-[rgb(var(--accent))]">RETRO GAMING</span>
               </div>
+              <p className="text-[8px] text-[rgb(var(--muted-foreground))] leading-loose">
+                CELEBRATING THE GOLDEN AGE
+                <br />
+                OF VIDEO GAMES
+              </p>
             </div>
             
             {[
-              { title: 'Product', links: ['Posts', 'About', 'Pricing'] },
-              { title: 'Company', links: ['Privacy', 'Terms', 'Contact'] },
-              { title: 'Resources', links: ['Blog', 'Help Center', 'Guidelines'] },
+              { title: 'ZONES', links: ['GAMES', 'REVIEWS', 'NEWS'] },
+              { title: 'EXTRA', links: ['ABOUT', 'CONTACT', 'RSS'] },
+              { title: 'FOLLOW', links: ['TWITTER', 'DISCORD', 'YOUTUBE'] },
             ].map((column) => (
               <div key={column.title}>
-                <h4 className="font-semibold mb-4">{column.title}</h4>
-                <ul className="space-y-3 text-sm text-slate-700">
+                <h4 className="text-xs font-bold text-[rgb(var(--foreground))] mb-4">
+                  {column.title}
+                </h4>
+                <ul className="space-y-2">
                   {column.links.map((link) => (
                     <li key={link}>
-                      <Link href={`/${link.toLowerCase()}`} className="hover:text-primary transition-colors">
+                      <Link href="#" className="text-[8px] text-[rgb(var(--muted-foreground))] hover:text-[rgb(var(--accent))]">
                         {link}
                       </Link>
                     </li>
@@ -337,18 +319,16 @@ export default function HomePage() {
             ))}
           </div>
           
-          <div className="border-t pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-slate-700">
-              © 2026 Blog Platform. Crafted with ❤️ using Next.js & Drizzle.
+          <div className="border-t-2 border-[rgb(var(--border))] pt-8 text-center">
+            <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
+              © 2026 RETRO GAMING BLOG. MADE WITH ❤️ FOR RETRO GAMERS.
             </p>
-            <div className="flex gap-6 text-sm text-slate-700">
-              <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
-              <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
-              <Link href="/cookies" className="hover:text-primary transition-colors">Cookies</Link>
-            </div>
+            <p className="text-[6px] text-[rgb(var(--muted-foreground))] mt-2">
+              PRESS START TO CONTINUE
+            </p>
           </div>
         </div>
       </footer>
-    </PageTransition>
+    </div>
   )
 }

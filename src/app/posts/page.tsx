@@ -5,7 +5,6 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { Post } from "@/entities/post"
 import { Header } from "@/widgets/header"
-import { PageTransition, StaggerContainer, listItemVariants } from "@/shared/ui/page-transition"
 
 interface PostsResponse {
   posts: Post[]
@@ -39,168 +38,135 @@ export default function PostsPage() {
   const pages = data?.pagination?.pages || 0
   
   return (
-    <PageTransition className="min-h-screen flex flex-col bg-gradient-to-b from-white via-indigo-50/30 to-white">
+    <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
       <Header />
       
       <main className="flex-1 py-12">
-        <div className="container-symmetric">
-          <div className="max-w-6xl mx-auto">
-            {/* Header - Centered */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-center mb-12"
-            >
-              <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-foreground">
-                All Posts
-              </h1>
-              <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
-                Discover stories, thinking, and expertise from writers on any topic.
-              </p>
-            </motion.div>
-            
-            {loading ? (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className="rounded-3xl overflow-hidden border border-border/50 bg-white">
-                    <div className="h-52 bg-gradient-to-br from-muted to-muted/50 animate-shimmer"></div>
-                    <div className="p-6 space-y-4">
-                      <div className="h-4 w-24 bg-muted rounded-full animate-shimmer"></div>
-                      <div className="h-6 w-full bg-muted rounded-full animate-shimmer"></div>
-                      <div className="h-4 w-3/4 bg-muted rounded-full animate-shimmer"></div>
-                    </div>
+        <div className="container-retro">
+          {/* Header */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-12"
+          >
+            <div className="text-4xl mb-4">🎮</div>
+            <h1 className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-4">
+              GAME LIBRARY
+            </h1>
+            <p className="text-[rgb(var(--muted-foreground))] text-xs max-w-2xl mx-auto leading-loose">
+              BROWSE OUR COLLECTION OF RETRO GAMING ARTICLES
+            </p>
+          </motion.div>
+          
+          {loading ? (
+            <div className="grid md:grid-cols-3 gap-6">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="pixel-card animate-pulse">
+                  <div className="h-40 bg-[rgb(var(--border))]"></div>
+                  <div className="p-4 space-y-3">
+                    <div className="h-3 w-20 bg-[rgb(var(--border))]"></div>
+                    <div className="h-4 w-full bg-[rgb(var(--border))]"></div>
+                    <div className="h-3 w-3/4 bg-[rgb(var(--border))]"></div>
                   </div>
+                </div>
+              ))}
+            </div>
+          ) : posts.length === 0 ? (
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-center py-12"
+            >
+              <div className="text-6xl mb-4">📭</div>
+              <p className="text-[rgb(var(--foreground))] text-sm mb-2">NO POSTS YET</p>
+              <p className="text-[rgb(var(--muted-foreground))] text-[8px] mb-6">BE THE FIRST TO WRITE ONE!</p>
+              <Link href="/posts/new">
+                <button className="nes-btn nes-btn-success text-xs">
+                  + CREATE POST
+                </button>
+              </Link>
+            </motion.div>
+          ) : (
+            <>
+              <div className="grid md:grid-cols-3 gap-6">
+                {posts.map((post, index) => (
+                  <motion.article
+                    key={post.id}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: index * 0.1 }}
+                    className="pixel-card overflow-hidden hover:scale-105 transition-transform"
+                  >
+                    <div className={`h-40 ${
+                      index % 3 === 0 ? 'bg-[rgb(var(--primary))]' : 
+                      index % 3 === 1 ? 'bg-[rgb(var(--secondary))]' : 
+                      'bg-[rgb(var(--accent))]'
+                    } flex items-center justify-center`}>
+                      <span className="text-4xl">{index % 3 === 0 ? '🎮' : index % 3 === 1 ? '🕹️' : '👾'}</span>
+                    </div>
+                    <div className="p-4">
+                      <div className="flex items-center gap-2 text-[8px] text-[rgb(var(--muted-foreground))] mb-3">
+                        <span className="px-2 py-1 bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))]">
+                          REVIEW
+                        </span>
+                        <span>{new Date(post.createdAt!).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</span>
+                      </div>
+                      <h3 className="text-xs font-bold text-[rgb(var(--foreground))] mb-3 leading-snug line-clamp-2">
+                        {post.title}
+                      </h3>
+                      <p className="text-[8px] text-[rgb(var(--muted-foreground))] mb-4 leading-loose line-clamp-3">
+                        {post.content.substring(0, 100)}...
+                      </p>
+                      <div className="flex items-center gap-2 pt-3 border-t-2 border-[rgb(var(--border))]">
+                        <div className="w-8 h-8 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-[8px]">
+                          A
+                        </div>
+                        <div>
+                          <div className="text-[8px] text-[rgb(var(--foreground))]">PLAYER ONE</div>
+                          <div className="text-[6px] text-[rgb(var(--muted-foreground))]">5 MIN READ</div>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.article>
                 ))}
               </div>
-            ) : posts.length === 0 ? (
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="text-center py-12"
-              >
-                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-muted flex items-center justify-center">
-                  <svg className="w-12 h-12 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                  </svg>
-                </div>
-                <p className="text-xl font-semibold text-foreground mb-2">No posts yet</p>
-                <p className="text-foreground/60 mb-6">Be the first to write one!</p>
-                <Link href="/posts/new">
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold shadow-lg hover:shadow-glow transition-all"
+              
+              {/* Pagination */}
+              {pages > 1 && (
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex justify-center gap-4 mt-12"
+                >
+                  <button
+                    onClick={() => setPage(p => Math.max(1, p - 1))}
+                    disabled={page === 1}
+                    className="nes-btn text-xs disabled:opacity-50"
                   >
-                    Create Post
-                  </motion.button>
-                </Link>
-              </motion.div>
-            ) : (
-              <>
-                <StaggerContainer>
-                  <motion.div 
-                    variants={{
-                      hidden: { opacity: 0 },
-                      visible: {
-                        opacity: 1,
-                        transition: { staggerChildren: 0.1 }
-                      }
-                    }}
-                    className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+                    ← PREV
+                  </button>
+                  <span className="px-6 py-3 text-xs font-bold flex items-center text-[rgb(var(--foreground))] bg-[rgb(var(--muted))] border-4 border-[rgb(var(--border))]">
+                    PAGE {page} / {pages}
+                  </span>
+                  <button
+                    onClick={() => setPage(p => Math.min(pages, p + 1))}
+                    disabled={page === pages}
+                    className="nes-btn text-xs disabled:opacity-50"
                   >
-                    {posts.map((post, index) => (
-                      <motion.article
-                        key={post.id}
-                        variants={{
-                          hidden: { opacity: 0, y: 30 },
-                          visible: { 
-                            opacity: 1, 
-                            y: 0,
-                            transition: { duration: 0.5, ease: "easeOut" }
-                          }
-                        }}
-                        className="group rounded-3xl overflow-hidden bg-white border border-border/50 card-hover flex flex-col h-full shadow-sm hover:shadow-xl transition-all duration-500"
-                      >
-                        <div className={`h-52 bg-gradient-to-br relative overflow-hidden ${
-                          index % 6 === 0 ? 'from-indigo-400 via-purple-400 to-pink-400' : 
-                          index % 6 === 1 ? 'from-cyan-400 via-blue-400 to-indigo-400' : 
-                          index % 6 === 2 ? 'from-amber-400 via-orange-400 to-pink-400' :
-                          index % 6 === 3 ? 'from-emerald-400 via-teal-400 to-cyan-400' :
-                          index % 6 === 4 ? 'from-rose-400 via-pink-400 to-purple-400' :
-                          'from-violet-400 via-purple-400 to-indigo-400'
-                        }`}>
-                          <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"></div>
-                        </div>
-                        <div className="p-6 flex-1 flex flex-col">
-                          <div className="flex items-center gap-3 text-xs text-foreground/60 mb-4">
-                            <span className="px-3 py-1 rounded-full bg-primary/10 text-primary font-medium">Technology</span>
-                            <span>·</span>
-                            <span>{new Date(post.createdAt!).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
-                          </div>
-                          <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors text-foreground">
-                            {post.title}
-                          </h3>
-                          <p className="text-foreground/70 text-sm line-clamp-3 mb-4 leading-relaxed flex-1">
-                            {post.content}
-                          </p>
-                          <div className="flex items-center gap-3 pt-4 border-t border-border/50">
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-primary-foreground font-bold text-sm flex-shrink-0">
-                              A
-                            </div>
-                            <div>
-                              <div className="text-sm font-medium text-foreground">Author</div>
-                              <div className="text-xs text-foreground/60">5 min read</div>
-                            </div>
-                          </div>
-                        </div>
-                      </motion.article>
-                    ))}
-                  </motion.div>
-                </StaggerContainer>
-                
-                {/* Pagination - Centered */}
-                {pages > 1 && (
-                  <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                    className="flex justify-center gap-4 mt-12"
-                  >
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => setPage(p => Math.max(1, p - 1))}
-                      disabled={page === 1}
-                      className="px-6 py-3 border-2 border-border rounded-xl hover:border-primary hover:bg-primary/5 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium text-foreground"
-                    >
-                      ← Previous
-                    </motion.button>
-                    <span className="px-6 py-3 text-sm font-medium flex items-center text-foreground bg-white rounded-xl border border-border">
-                      Page {page} of {pages}
-                    </span>
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => setPage(p => Math.min(pages, p + 1))}
-                      disabled={page === pages}
-                      className="px-6 py-3 border-2 border-border rounded-xl hover:border-primary hover:bg-primary/5 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium text-foreground"
-                    >
-                      Next →
-                    </motion.button>
-                  </motion.div>
-                )}
-              </>
-            )}
-          </div>
+                    NEXT →
+                  </button>
+                </motion.div>
+              )}
+            </>
+          )}
         </div>
       </main>
       
-      <footer className="border-t py-8 bg-white/50">
-        <div className="container-symmetric text-center text-sm text-foreground/60">
-          © 2026 Blog Platform. All rights reserved.
+      <footer className="border-t-4 border-[rgb(var(--border))] py-8">
+        <div className="container-retro text-center text-[8px] text-[rgb(var(--muted-foreground))]">
+          © 2026 RETRO GAMING BLOG
         </div>
       </footer>
-    </PageTransition>
+    </div>
   )
 }

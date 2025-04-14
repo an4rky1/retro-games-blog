@@ -2,28 +2,34 @@ import { ButtonHTMLAttributes, forwardRef } from "react"
 import { cn } from "../lib/utils"
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "danger"
+  variant?: "primary" | "secondary" | "success" | "danger"
   size?: "sm" | "md" | "lg"
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", ...props }, ref) => {
-    const baseStyles = "inline-flex items-center justify-center font-medium rounded transition-colors"
     const variants = {
-      primary: "bg-blue-600 text-white hover:bg-blue-700",
-      secondary: "bg-gray-200 text-gray-900 hover:bg-gray-300",
-      danger: "bg-red-600 text-white hover:bg-red-700",
+      primary: "bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))] hover:bg-[rgb(var(--primary))]/90",
+      secondary: "bg-[rgb(var(--secondary))] text-[rgb(var(--secondary-foreground))] hover:bg-[rgb(var(--secondary))]/90",
+      success: "bg-[rgb(var(--nes-green))] text-[rgb(var(--background))] hover:bg-[rgb(var(--nes-green))]/90",
+      danger: "bg-[rgb(var(--nes-red))] text-[rgb(var(--destructive-foreground))] hover:bg-[rgb(var(--nes-red))]/90",
     }
+    
     const sizes = {
-      sm: "px-3 py-1.5 text-sm",
-      md: "px-4 py-2 text-base",
-      lg: "px-6 py-3 text-lg",
+      sm: "px-3 py-2 text-[8px]",
+      md: "px-4 py-3 text-xs",
+      lg: "px-6 py-4 text-sm",
     }
     
     return (
       <button
         ref={ref}
-        className={cn(baseStyles, variants[variant], sizes[size], className)}
+        className={cn(
+          "nes-btn font-bold border-4 border-[rgb(var(--foreground))] transition-all",
+          variants[variant],
+          sizes[size],
+          className
+        )}
         {...props}
       />
     )

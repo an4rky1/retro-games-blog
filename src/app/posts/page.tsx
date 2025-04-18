@@ -117,8 +117,8 @@ export default function PostsPage() {
                       <p className="text-[8px] text-[rgb(var(--muted-foreground))] mb-4 leading-loose line-clamp-3">
                         {post.content.substring(0, 100)}...
                       </p>
-                      <div className="flex items-center gap-3 pt-3 border-t-2 border-[rgb(var(--border))]">
-                        <div className="w-10 h-10 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-xs flex-shrink-0 font-bold">
+                      <div className="flex items-center gap-3 pt-4 mt-auto" style={{ borderTop: `4px solid rgb(var(--border))` }}>
+                        <div className="w-10 h-10 bg-[rgb(var(--secondary))] border-4 border-[rgb(var(--foreground))] flex items-center justify-center text-xs flex-shrink-0 font-bold">
                           A
                         </div>
                         <div className="flex flex-col justify-center flex-grow">

@@ -124,7 +124,7 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <Link href="/posts" className="pixel-card p-6 block hover:scale-105 transition-transform">
+              <Link href="/posts" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline">
                 <div className="text-4xl mb-4 text-center">📖</div>
                 <h3 className="text-sm font-bold text-[rgb(var(--accent))] mb-3 text-center">
                   READ REVIEWS
@@ -144,7 +144,7 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <Link href="/register" className="pixel-card p-6 block hover:scale-105 transition-transform">
+              <Link href="/register" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline">
                 <div className="text-4xl mb-4 text-center">✍️</div>
                 <h3 className="text-sm font-bold text-[rgb(var(--secondary))] mb-3 text-center">
                   WRITE ARTICLES
@@ -164,7 +164,7 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              <Link href="/about" className="pixel-card p-6 block hover:scale-105 transition-transform">
+              <Link href="/about" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline">
                 <div className="text-4xl mb-4 text-center">👥</div>
                 <h3 className="text-sm font-bold text-[rgb(var(--primary))] mb-3 text-center">
                   JOIN COMMUNITY
@@ -200,7 +200,7 @@ export default function HomePage() {
                 FRESH FROM THE ARCADE
               </p>
             </div>
-            <Link href="/posts" className="text-[rgb(var(--accent))] text-xs hover:text-[rgb(var(--secondary))]">
+            <Link href="/posts" className="text-[rgb(var(--accent))] text-xs hover:text-[rgb(var(--secondary))] no-underline hover:no-underline">
               VIEW ALL →
             </Link>
           </motion.div>

@@ -124,7 +124,7 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <Link href="/posts" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline">
+              <Link href="/posts" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
                 <div className="text-4xl mb-4 text-center">📖</div>
                 <h3 className="text-sm font-bold text-[rgb(var(--accent))] mb-3 text-center">
                   READ REVIEWS
@@ -144,7 +144,7 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <Link href="/register" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline">
+              <Link href="/register" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
                 <div className="text-4xl mb-4 text-center">✍️</div>
                 <h3 className="text-sm font-bold text-[rgb(var(--secondary))] mb-3 text-center">
                   WRITE ARTICLES
@@ -164,7 +164,7 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              <Link href="/about" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline">
+              <Link href="/about" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
                 <div className="text-4xl mb-4 text-center">👥</div>
                 <h3 className="text-sm font-bold text-[rgb(var(--primary))] mb-3 text-center">
                   JOIN COMMUNITY
@@ -183,26 +183,21 @@ export default function HomePage() {
       {/* Pixel Divider */}
       <div className="pixel-divider"></div>
 
-      {/* Recent Posts Preview */}
+      {/* Recent Posts Preview - Aligned Cards */}
       <section className="py-16">
         <div className="container-retro">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex justify-between items-end mb-8"
+            className="text-center mb-12"
           >
-            <div>
-              <h2 className="text-xl font-bold text-[rgb(var(--foreground))]">
-                LATEST DROPS
-              </h2>
-              <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
-                FRESH FROM THE ARCADE
-              </p>
-            </div>
-            <Link href="/posts" className="text-[rgb(var(--accent))] text-xs hover:text-[rgb(var(--secondary))] no-underline hover:no-underline">
-              VIEW ALL →
-            </Link>
+            <h2 className="text-xl font-bold text-[rgb(var(--accent))] text-glow mb-2">
+              LATEST DROPS
+            </h2>
+            <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
+              FRESH FROM THE ARCADE
+            </p>
           </motion.div>
           
           <div className="grid md:grid-cols-3 gap-6">
@@ -213,30 +208,40 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="pixel-card overflow-hidden"
+                className="pixel-card flex flex-col h-full no-underline hover:no-underline"
               >
-                <div className={`h-40 ${
+                {/* Image Section - Fixed Height */}
+                <div className={`h-48 ${
                   i % 3 === 0 ? 'bg-[rgb(var(--primary))]' : 
                   i % 3 === 1 ? 'bg-[rgb(var(--secondary))]' : 
                   'bg-[rgb(var(--accent))]'
-                } flex items-center justify-center`}>
-                  <span className="text-4xl">{i % 3 === 0 ? '🎮' : i % 3 === 1 ? '🕹️' : '👾'}</span>
+                } flex items-center justify-center flex-shrink-0`}>
+                  <span className="text-5xl">{i % 3 === 0 ? '🎮' : i % 3 === 1 ? '🕹️' : '👾'}</span>
                 </div>
-                <div className="p-4">
-                  <div className="flex items-center gap-2 text-[8px] text-[rgb(var(--muted-foreground))] mb-3">
-                    <span className="px-2 py-1 bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))]">
+                
+                {/* Content Section - Flex Grow */}
+                <div className="p-5 flex flex-col flex-grow">
+                  {/* Tag and Date - Aligned */}
+                  <div className="flex items-center gap-2 text-[8px] text-[rgb(var(--muted-foreground))] mb-4">
+                    <span className="px-2 py-1 bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))] whitespace-nowrap">
                       REVIEW
                     </span>
-                    <span>DEC 198{i}</span>
+                    <span className="whitespace-nowrap">DEC 198{i}</span>
                   </div>
-                  <h3 className="text-xs font-bold text-[rgb(var(--foreground))] mb-3 leading-snug">
+                  
+                  {/* Title - Fixed Height */}
+                  <h3 className="text-xs font-bold text-[rgb(var(--foreground))] mb-3 leading-snug flex-grow">
                     THE LEGEND OF ZELDA: A LINK TO THE PAST
                   </h3>
-                  <p className="text-[8px] text-[rgb(var(--muted-foreground))] mb-4 leading-loose">
+                  
+                  {/* Excerpt - Fixed Lines */}
+                  <p className="text-[8px] text-[rgb(var(--muted-foreground))] mb-4 leading-loose line-clamp-2">
                     WHY THIS SNES CLASSIC STILL HOLDS UP TODAY...
                   </p>
-                  <div className="flex items-center gap-2 pt-3 border-t-2 border-[rgb(var(--border))]">
-                    <div className="w-8 h-8 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-[8px]">
+                  
+                  {/* Author Section - Border Top */}
+                  <div className="flex items-center gap-3 pt-4 border-t-2 border-[rgb(var(--border))] mt-auto">
+                    <div className="w-10 h-10 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-xs flex-shrink-0">
                       A
                     </div>
                     <div>
@@ -247,6 +252,13 @@ export default function HomePage() {
                 </div>
               </motion.article>
             ))}
+          </div>
+          
+          {/* View All Link - Centered */}
+          <div className="text-center mt-8">
+            <Link href="/posts" className="nes-btn nes-btn-primary text-xs inline-block">
+              VIEW ALL POSTS →
+            </Link>
           </div>
         </div>
       </section>
@@ -309,7 +321,7 @@ export default function HomePage() {
                 <ul className="space-y-2">
                   {column.links.map((link) => (
                     <li key={link}>
-                      <Link href="#" className="text-[8px] text-[rgb(var(--muted-foreground))] hover:text-[rgb(var(--accent))]">
+                      <Link href="#" className="text-[8px] text-[rgb(var(--muted-foreground))] hover:text-[rgb(var(--accent))] no-underline hover:no-underline">
                         {link}
                       </Link>
                     </li>

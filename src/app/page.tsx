@@ -239,14 +239,14 @@ export default function HomePage() {
                     WHY THIS SNES CLASSIC STILL HOLDS UP TODAY...
                   </p>
                   
-                  {/* Author Section - Border Top */}
+                  {/* Author Section - Border Top - Properly Aligned */}
                   <div className="flex items-center gap-3 pt-4 border-t-2 border-[rgb(var(--border))] mt-auto">
-                    <div className="w-10 h-10 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-xs flex-shrink-0">
+                    <div className="w-10 h-10 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-xs flex-shrink-0 font-bold">
                       A
                     </div>
-                    <div>
-                      <div className="text-[8px] text-[rgb(var(--foreground))]">PLAYER ONE</div>
-                      <div className="text-[6px] text-[rgb(var(--muted-foreground))]">5 MIN READ</div>
+                    <div className="flex flex-col justify-center flex-grow">
+                      <div className="text-[8px] text-[rgb(var(--foreground))] font-bold leading-none mb-1">PLAYER ONE</div>
+                      <div className="text-[6px] text-[rgb(var(--muted-foreground))] leading-none">⏱ 5 MIN READ</div>
                     </div>
                   </div>
                 </div>

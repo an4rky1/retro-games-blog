@@ -2,194 +2,265 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Header } from "@/widgets/header"
-import { Button } from "@/shared/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card"
+import { useRouter } from "next/navigation"
+import { motion } from "framer-motion"
+import { Post } from "@/entities/post"
 
-interface Post {
+interface User {
   id: number
-  title: string
-  content: string
-  published: boolean
-  userId: number | null
-  createdAt: Date | null
-  updatedAt: Date | null
+  email: string
+  name: string | null
+  role: string
 }
 
 export default function DashboardPage() {
+  const [user, setUser] = useState<User | null>(null)
   const [posts, setPosts] = useState<Post[]>([])
   const [loading, setLoading] = useState(true)
   const [stats, setStats] = useState({ total: 0, published: 0, drafts: 0 })
-  
+  const router = useRouter()
+
   useEffect(() => {
-    fetchMyPosts()
+    fetchDashboard()
   }, [])
-  
-  const fetchMyPosts = async () => {
+
+  const fetchDashboard = async () => {
     try {
-      const res = await fetch("/api/posts/my")
-      if (res.ok) {
-        const data = await res.json()
-        setPosts(data.posts)
+      // Fetch user profile
+      const profileRes = await fetch("/api/profile")
+      if (profileRes.ok) {
+        const profileData = await profileRes.json()
+        setUser(profileData.user)
+      } else {
+        router.push("/login")
+        return
+      }
+
+      // Fetch user posts
+      const postsRes = await fetch("/api/posts/my")
+      if (postsRes.ok) {
+        const postsData = await postsRes.json()
+        setPosts(postsData.posts)
         setStats({
-          total: data.posts.length,
-          published: data.posts.filter((p: Post) => p.published).length,
-          drafts: data.posts.filter((p: Post) => !p.published).length,
+          total: postsData.posts.length,
+          published: postsData.posts.filter((p: Post) => p.published).length,
+          drafts: postsData.posts.filter((p: Post) => !p.published).length,
         })
       }
     } catch (error) {
-      console.error("Failed to fetch posts:", error)
+      console.error("Dashboard error:", error)
     } finally {
       setLoading(false)
     }
   }
-  
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" })
+    router.push("/")
+  }
+
   const handleDelete = async (id: number) => {
-    if (!confirm("Are you sure you want to delete this post?")) return
-    
+    if (!confirm("DELETE THIS POST?")) return
+
     try {
       await fetch(`/api/posts/${id}`, { method: "DELETE" })
       setPosts(posts.filter(p => p.id !== id))
     } catch (error) {
-      console.error("Failed to delete:", error)
+      console.error("Delete error:", error)
     }
   }
-  
+
   if (loading) {
     return (
-      <div className="min-h-screen">
-        <Header />
-        <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-        </div>
+      <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+        <Header user={user} onLogout={handleLogout} />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="text-center">
+            <div className="text-6xl mb-4 animate-pulse">⏳</div>
+            <p className="text-[8px] text-[rgb(var(--muted-foreground))] blink">LOADING...</p>
+          </div>
+        </main>
       </div>
     )
   }
-  
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      
-      <main className="flex-1 py-8">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-8">
-            <div>
-              <h1 className="text-3xl font-bold mb-2">Dashboard</h1>
-              <p className="text-muted-foreground">Manage your posts and track your writing</p>
+    <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+      <Header user={user} onLogout={handleLogout} />
+
+      <main className="flex-1 py-12">
+        <div className="container-retro">
+          {/* Welcome Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-12"
+          >
+            <div className="text-6xl mb-4">👾</div>
+            <h1 className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-2">
+              WELCOME BACK, {user?.name?.toUpperCase() || "PLAYER ONE"}
+            </h1>
+            <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
+              LEVEL {user?.role?.toUpperCase() || "USER"}
+            </p>
+          </motion.div>
+
+          {/* Stats Cards */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="grid md:grid-cols-3 gap-6 mb-12"
+          >
+            <div className="pixel-card p-6 text-center">
+              <div className="text-4xl mb-2">📊</div>
+              <div className="text-2xl font-bold text-[rgb(var(--primary))] text-glow mb-1">{stats.total}</div>
+              <div className="text-[8px] text-[rgb(var(--muted-foreground))]">TOTAL POSTS</div>
             </div>
+            <div className="pixel-card p-6 text-center">
+              <div className="text-4xl mb-2">✅</div>
+              <div className="text-2xl font-bold text-[rgb(var(--nes-green))] text-glow mb-1">{stats.published}</div>
+              <div className="text-[8px] text-[rgb(var(--muted-foreground))]">PUBLISHED</div>
+            </div>
+            <div className="pixel-card p-6 text-center">
+              <div className="text-4xl mb-2">📝</div>
+              <div className="text-2xl font-bold text-[rgb(var(--nes-yellow))] text-glow mb-1">{stats.drafts}</div>
+              <div className="text-[8px] text-[rgb(var(--muted-foreground))]">DRAFTS</div>
+            </div>
+          </motion.div>
+
+          {/* Action Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="flex justify-center gap-4 mb-12"
+          >
             <Link href="/posts/new">
-              <Button size="lg">
-                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                </svg>
-                New Post
-              </Button>
+              <button className="nes-btn nes-btn-primary text-sm">
+                ➕ NEW POST
+              </button>
             </Link>
-          </div>
-          
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Posts</CardTitle>
-                <svg className="w-4 h-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                </svg>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{stats.total}</div>
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Published</CardTitle>
-                <svg className="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-green-600">{stats.published}</div>
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Drafts</CardTitle>
-                <svg className="w-4 h-4 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clipRule="evenodd" />
-                </svg>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-yellow-600">{stats.drafts}</div>
-              </CardContent>
-            </Card>
-          </div>
-          
+            <Link href="/profile">
+              <button className="nes-btn nes-btn-secondary text-sm">
+                👤 PROFILE
+              </button>
+            </Link>
+          </motion.div>
+
           {/* Posts List */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Your Posts</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {posts.length === 0 ? (
-                <div className="text-center py-12">
-                  <svg className="w-16 h-16 mx-auto text-muted-foreground/50 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                  </svg>
-                  <h3 className="text-lg font-medium mb-2">No posts yet</h3>
-                  <p className="text-foreground/70 mb-4">Start sharing your thoughts with the world!</p>
-                  <Link href="/posts/new">
-                    <Button>Create Your First Post</Button>
-                  </Link>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {posts.map((post) => (
-                    <div key={post.id} className="flex items-center justify-between p-4 rounded-lg border">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            <h2 className="text-lg font-bold text-[rgb(var(--foreground))] mb-6 text-center">
+              🎮 YOUR QUESTS
+            </h2>
+
+            {posts.length === 0 ? (
+              <div className="pixel-card p-12 text-center">
+                <div className="text-6xl mb-4">📭</div>
+                <p className="text-[8px] text-[rgb(var(--muted-foreground))] mb-4">
+                  NO POSTS YET
+                </p>
+                <Link href="/posts/new">
+                  <button className="nes-btn nes-btn-success text-xs">
+                    CREATE FIRST POST
+                  </button>
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {posts.map((post) => (
+                  <motion.div
+                    key={post.id}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="pixel-card p-4 flex items-center justify-between"
+                  >
+                    <div className="flex items-center gap-4 flex-1">
+                      <div className={`w-4 h-4 ${post.published ? 'bg-[rgb(var(--nes-green))]' : 'bg-[rgb(var(--nes-yellow))]'}`}></div>
                       <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold">{post.title}</h3>
-                          <span className={`px-2 py-0.5 text-xs rounded-full ${
-                            post.published
-                              ? "bg-green-100 text-green-800"
-                              : "bg-yellow-100 text-yellow-800"
-                          }`}>
-                            {post.published ? "Published" : "Draft"}
-                          </span>
-                        </div>
-                        <p className="text-sm text-foreground/70 line-clamp-1">
-                          {post.content}
+                        <h3 className="text-xs font-bold text-[rgb(var(--foreground))] mb-1">
+                          {post.title}
+                        </h3>
+                        <p className="text-[6px] text-[rgb(var(--muted-foreground))]">
+                          {new Date(post.createdAt!).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Link
-                          href={`/posts/${post.id}`}
-                          className="text-sm text-primary hover:underline px-3 py-1"
-                        >
-                          View
-                        </Link>
-                        <Link
-                          href={`/dashboard/posts/${post.id}/edit`}
-                          className="text-sm text-primary hover:underline px-3 py-1"
-                        >
-                          Edit
-                        </Link>
-                        <button
-                          onClick={() => handleDelete(post.id)}
-                          className="text-sm text-destructive hover:underline px-3 py-1"
-                        >
-                          Delete
-                        </button>
-                      </div>
                     </div>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                    <div className="flex items-center gap-2">
+                      <span className={`px-2 py-1 text-[6px] ${
+                        post.published
+                          ? 'bg-[rgb(var(--nes-green))] text-[rgb(var(--background))]'
+                          : 'bg-[rgb(var(--nes-yellow))] text-[rgb(var(--background))]'
+                      }`}>
+                        {post.published ? "PUBLISHED" : "DRAFT"}
+                      </span>
+                      <Link href={`/posts/${post.id}`} className="text-[6px] text-[rgb(var(--accent))] hover:underline">
+                        VIEW
+                      </Link>
+                      <Link href={`/dashboard/posts/${post.id}/edit`} className="text-[6px] text-[rgb(var(--accent))] hover:underline">
+                        EDIT
+                      </Link>
+                      <button
+                        onClick={() => handleDelete(post.id)}
+                        className="text-[6px] text-[rgb(var(--nes-red))] hover:underline"
+                      >
+                        DELETE
+                      </button>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </motion.div>
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="border-t-4 border-[rgb(var(--border))] py-8">
+        <div className="container-retro text-center text-[8px] text-[rgb(var(--muted-foreground))]">
+          © 2026 RETRO GAMING BLOG • GAME ON!
+        </div>
+      </footer>
     </div>
+  )
+}
+
+// Header Component
+function Header({ user, onLogout }: { user: User | null; onLogout: () => void }) {
+  return (
+    <header className="border-b-4 border-[rgb(var(--border))] bg-[rgb(var(--background))]">
+      <div className="container-retro">
+        <div className="h-16 flex items-center justify-between py-4">
+          <Link href="/" className="flex items-center gap-3">
+            <span className="text-3xl">👾</span>
+            <span className="text-sm font-bold text-[rgb(var(--accent))]">RETRO GAMING</span>
+          </Link>
+          <div className="flex items-center gap-4">
+            {user && (
+              <>
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-[8px] font-bold">
+                    {user.name?.[0]?.toUpperCase() || user.email[0].toUpperCase()}
+                  </div>
+                  <span className="text-[8px] text-[rgb(var(--muted-foreground))]">
+                    {user.name || user.email}
+                  </span>
+                </div>
+                <button
+                  onClick={onLogout}
+                  className="text-[8px] text-[rgb(var(--nes-red))] hover:underline"
+                >
+                  LOGOUT
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
   )
 }

@@ -1,62 +1,190 @@
+"use client"
+
+import { useState } from "react"
 import Link from "next/link"
-import { RegisterForm } from "@/features/auth-by-email"
+import { useRouter } from "next/navigation"
+import { motion } from "framer-motion"
+import { authApi } from "@/features/auth-by-email"
+import { registerSchema, type RegisterInput } from "@/features/auth-by-email/model/auth-schema"
 
 export default function RegisterPage() {
+  const [formData, setFormData] = useState<RegisterInput>({ email: "", password: "", name: "" })
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const [loading, setLoading] = useState(false)
+  const router = useRouter()
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setErrors({})
+
+    try {
+      const validated = registerSchema.parse(formData)
+      await authApi.register(validated)
+      router.push("/dashboard")
+    } catch (error: any) {
+      if (error.errors) {
+        const fieldErrors: Record<string, string> = {}
+        error.errors.forEach((err: any) => {
+          fieldErrors[err.path[0]] = err.message
+        })
+        setErrors(fieldErrors)
+      } else if (error.error) {
+        setErrors({ root: error.error })
+      }
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
-    <div className="min-h-screen flex">
-      <div className="hidden lg:flex flex-1 bg-gradient-to-br from-indigo-700 to-blue-600 items-center justify-center p-12">
-        <div className="max-w-md text-white">
-          <h2 className="text-4xl font-bold mb-4">Start Your Journey</h2>
-          <p className="text-blue-100 text-lg">
-            Create an account and begin sharing your stories with the world.
-          </p>
-          <ul className="mt-8 space-y-3">
-            <li className="flex items-center gap-3">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>Share your stories with the world</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>Connect with other writers</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>Build your audience</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-      
-      <div className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md">
-          <div className="text-center mb-8">
-            <Link href="/" className="inline-block text-2xl font-bold text-primary mb-2">
-              Blog Platform
+    <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+      {/* Header */}
+      <header className="border-b-4 border-[rgb(var(--border))] bg-[rgb(var(--background))]">
+        <div className="container-retro">
+          <div className="h-16 flex items-center justify-between py-4">
+            <Link href="/" className="flex items-center gap-3">
+              <span className="text-3xl">👾</span>
+              <span className="text-sm font-bold text-[rgb(var(--accent))]">RETRO GAMING</span>
             </Link>
-            <h1 className="text-3xl font-bold mb-2">Create an account</h1>
-            <p className="text-muted-foreground">
-              Start your writing journey today
-            </p>
           </div>
-          
-          <div className="rounded-lg border bg-card p-6">
-            <RegisterForm />
-          </div>
-          
-          <p className="text-center mt-6 text-muted-foreground">
-            Already have an account?{" "}
-            <Link href="/login" className="text-primary hover:underline font-medium">
-              Sign in
-            </Link>
-          </p>
         </div>
-      </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 flex items-center justify-center py-12">
+        <div className="container-retro">
+          <div className="max-w-md mx-auto">
+            {/* Title */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-center mb-8"
+            >
+              <div className="text-5xl mb-4">🎮</div>
+              <h1 className="text-xl font-bold text-[rgb(var(--accent))] text-glow mb-2">
+                INSERT COIN
+              </h1>
+              <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
+                CREATE YOUR ACCOUNT
+              </p>
+            </motion.div>
+
+            {/* Form Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2 }}
+              className="pixel-card p-6"
+            >
+              {errors.root && (
+                <div className="mb-4 p-3 bg-[rgb(var(--nes-red))]/20 border-2 border-[rgb(var(--nes-red))] text-[rgb(var(--destructive-foreground))] text-[8px] leading-loose">
+                  {errors.root}
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Name Field */}
+                <div>
+                  <label htmlFor="name" className="block text-[8px] text-[rgb(var(--muted-foreground))] mb-2">
+                    PLAYER NAME
+                  </label>
+                  <input
+                    id="name"
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-xs px-3 py-3 focus:border-[rgb(var(--primary))] focus:outline-none"
+                    placeholder="Enter your name"
+                  />
+                  {errors.name && (
+                    <p className="text-[6px] text-[rgb(var(--destructive))] mt-1">{errors.name}</p>
+                  )}
+                </div>
+
+                {/* Email Field */}
+                <div>
+                  <label htmlFor="email" className="block text-[8px] text-[rgb(var(--muted-foreground))] mb-2">
+                    EMAIL
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-xs px-3 py-3 focus:border-[rgb(var(--primary))] focus:outline-none"
+                    placeholder="player@retro.com"
+                  />
+                  {errors.email && (
+                    <p className="text-[6px] text-[rgb(var(--destructive))] mt-1">{errors.email}</p>
+                  )}
+                </div>
+
+                {/* Password Field */}
+                <div>
+                  <label htmlFor="password" className="block text-[8px] text-[rgb(var(--muted-foreground))] mb-2">
+                    PASSWORD
+                  </label>
+                  <input
+                    id="password"
+                    type="password"
+                    value={formData.password}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-xs px-3 py-3 focus:border-[rgb(var(--primary))] focus:outline-none"
+                    placeholder="••••••••"
+                  />
+                  {errors.password && (
+                    <p className="text-[6px] text-[rgb(var(--destructive))] mt-1">{errors.password}</p>
+                  )}
+                </div>
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full nes-btn nes-btn-success text-sm disabled:opacity-50 mt-6"
+                >
+                  {loading ? "CREATING..." : "START GAME"}
+                </button>
+              </form>
+
+              {/* Terms */}
+              <p className="text-[6px] text-[rgb(var(--muted-foreground))] mt-4 text-center leading-loose">
+                BY CREATING AN ACCOUNT YOU AGREE TO OUR{" "}
+                <Link href="/terms" className="text-[rgb(var(--accent))] hover:underline">
+                  TERMS OF SERVICE
+                </Link>{" "}
+                AND{" "}
+                <Link href="/privacy" className="text-[rgb(var(--accent))] hover:underline">
+                  PRIVACY POLICY
+                </Link>
+              </p>
+            </motion.div>
+
+            {/* Login Link */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="text-center mt-6"
+            >
+              <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
+                ALREADY HAVE AN ACCOUNT?{" "}
+                <Link href="/login" className="text-[rgb(var(--accent))] hover:underline">
+                  LOGIN
+                </Link>
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t-4 border-[rgb(var(--border))] py-8">
+        <div className="container-retro text-center text-[8px] text-[rgb(var(--muted-foreground))]">
+          © 2026 RETRO GAMING BLOG
+        </div>
+      </footer>
     </div>
   )
 }

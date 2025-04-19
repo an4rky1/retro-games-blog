@@ -10,19 +10,19 @@ export default function HomePage() {
       <Header />
       
       {/* Hero Section - Retro Style */}
-      <section className="relative py-20 scanline overflow-hidden">
+      <section className="relative py-24 scanline overflow-hidden">
         {/* Pixel stars background */}
         <div className="absolute inset-0 overflow-hidden">
           {[...Array(50)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute w-1 h-1 bg-[rgb(var(--foreground))]"
+              className="absolute w-1.5 h-1.5 bg-[rgb(var(--foreground))]"
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
               }}
               animate={{
-                opacity: [0.2, 1, 0.2],
+                opacity: [0.3, 1, 0.3],
               }}
               transition={{
                 duration: 2 + Math.random() * 2,
@@ -42,11 +42,11 @@ export default function HomePage() {
               transition={{ duration: 0.5 }}
               className="mb-8"
             >
-              <div className="text-6xl mb-4">🕹️</div>
-              <h1 className="text-3xl sm:text-4xl font-bold text-[rgb(var(--accent))] text-glow mb-4">
+              <div className="text-7xl mb-6">🕹️</div>
+              <h1 className="text-3xl sm:text-4xl font-bold text-[rgb(var(--accent))] text-glow mb-6 leading-tight">
                 RETRO GAMING BLOG
               </h1>
-              <p className="text-[rgb(var(--muted-foreground))] text-sm mb-8 max-w-2xl mx-auto leading-loose">
+              <p className="text-xl sm:text-2xl text-[rgb(var(--muted-foreground))] mb-12 max-w-3xl mx-auto leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
                 RELIVE THE GOLDEN AGE OF GAMING
                 <br />
                 NES • SNES • SEGA • ARCADE
@@ -61,12 +61,12 @@ export default function HomePage() {
               className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
             >
               <Link href="/posts">
-                <button className="nes-btn nes-btn-primary text-sm">
+                <button className="nes-btn nes-btn-primary text-base">
                   ▶️ BROWSE GAMES
                 </button>
               </Link>
               <Link href="/register">
-                <button className="nes-btn nes-btn-success text-sm">
+                <button className="nes-btn nes-btn-success text-base">
                   🎮 JOIN THE QUEST
                 </button>
               </Link>
@@ -77,19 +77,19 @@ export default function HomePage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="grid grid-cols-3 gap-8 max-w-2xl mx-auto pt-12"
+              className="grid grid-cols-3 gap-12 max-w-3xl mx-auto pt-12"
             >
               <div>
-                <div className="text-2xl font-bold text-[rgb(var(--primary))] text-glow mb-2">100+</div>
-                <div className="text-[8px] text-[rgb(var(--muted-foreground))]">GAMES REVIEWED</div>
+                <div className="text-4xl font-bold text-[rgb(var(--primary))] text-glow mb-3">100+</div>
+                <div className="text-base text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>GAMES REVIEWED</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-[rgb(var(--secondary))] text-glow mb-2">500+</div>
-                <div className="text-[8px] text-[rgb(var(--muted-foreground))]">ARTICLES</div>
+                <div className="text-4xl font-bold text-[rgb(var(--secondary))] text-glow mb-3">500+</div>
+                <div className="text-base text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>ARTICLES</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-2">1000+</div>
-                <div className="text-[8px] text-[rgb(var(--muted-foreground))]">PLAYERS</div>
+                <div className="text-4xl font-bold text-[rgb(var(--accent))] text-glow mb-3">1000+</div>
+                <div className="text-base text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>PLAYERS</div>
               </div>
             </motion.div>
           </div>
@@ -100,7 +100,7 @@ export default function HomePage() {
       <div className="pixel-divider"></div>
 
       {/* Features Section */}
-      <section className="py-16 bg-[rgb(var(--muted))]">
+      <section className="py-20 bg-[rgb(var(--muted))]">
         <div className="container-retro">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -108,10 +108,10 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-xl font-bold text-[rgb(var(--foreground))] mb-4">
+            <h2 className="text-2xl font-bold text-[rgb(var(--foreground))] mb-4">
               CHOOSE YOUR QUEST
             </h2>
-            <p className="text-[rgb(var(--muted-foreground))] text-xs">
+            <p className="text-lg text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>
               EXPLORE THE WORLD OF RETRO GAMING
             </p>
           </motion.div>
@@ -124,12 +124,12 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <Link href="/posts" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
-                <div className="text-4xl mb-4 text-center">📖</div>
-                <h3 className="text-sm font-bold text-[rgb(var(--accent))] mb-3 text-center">
+              <Link href="/posts" className="pixel-card p-8 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
+                <div className="text-6xl mb-6 text-center">📖</div>
+                <h3 className="text-base font-bold text-[rgb(var(--accent))] mb-4 text-center">
                   READ REVIEWS
                 </h3>
-                <p className="text-[8px] text-[rgb(var(--muted-foreground))] text-center leading-loose">
+                <p className="text-lg text-[rgb(var(--muted-foreground))] text-center leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
                   DEEP DIVES INTO CLASSIC GAMES
                   <br />
                   FROM THE 8-BIT ERA
@@ -144,12 +144,12 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <Link href="/register" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
-                <div className="text-4xl mb-4 text-center">✍️</div>
-                <h3 className="text-sm font-bold text-[rgb(var(--secondary))] mb-3 text-center">
+              <Link href="/register" className="pixel-card p-8 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
+                <div className="text-6xl mb-6 text-center">✍️</div>
+                <h3 className="text-base font-bold text-[rgb(var(--secondary))] mb-4 text-center">
                   WRITE ARTICLES
                 </h3>
-                <p className="text-[8px] text-[rgb(var(--muted-foreground))] text-center leading-loose">
+                <p className="text-lg text-[rgb(var(--muted-foreground))] text-center leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
                   SHARE YOUR GAMING MEMORIES
                   <br />
                   AND HOT TAKES
@@ -164,12 +164,12 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              <Link href="/about" className="pixel-card p-6 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
-                <div className="text-4xl mb-4 text-center">👥</div>
-                <h3 className="text-sm font-bold text-[rgb(var(--primary))] mb-3 text-center">
+              <Link href="/about" className="pixel-card p-8 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
+                <div className="text-6xl mb-6 text-center">👥</div>
+                <h3 className="text-base font-bold text-[rgb(var(--primary))] mb-4 text-center">
                   JOIN COMMUNITY
                 </h3>
-                <p className="text-[8px] text-[rgb(var(--muted-foreground))] text-center leading-loose">
+                <p className="text-lg text-[rgb(var(--muted-foreground))] text-center leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
                   CONNECT WITH FELLOW
                   <br />
                   RETRO GAMERS
@@ -184,7 +184,7 @@ export default function HomePage() {
       <div className="pixel-divider"></div>
 
       {/* Recent Posts Preview - Aligned Cards */}
-      <section className="py-16">
+      <section className="py-20">
         <div className="container-retro">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -192,10 +192,10 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-xl font-bold text-[rgb(var(--accent))] text-glow mb-2">
+            <h2 className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-3">
               LATEST DROPS
             </h2>
-            <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
+            <p className="text-lg text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>
               FRESH FROM THE ARCADE
             </p>
           </motion.div>
@@ -211,42 +211,42 @@ export default function HomePage() {
                 className="pixel-card flex flex-col h-full no-underline hover:no-underline"
               >
                 {/* Image Section - Fixed Height */}
-                <div className={`h-48 ${
+                <div className={`h-56 ${
                   i % 3 === 0 ? 'bg-[rgb(var(--primary))]' : 
                   i % 3 === 1 ? 'bg-[rgb(var(--secondary))]' : 
                   'bg-[rgb(var(--accent))]'
                 } flex items-center justify-center flex-shrink-0`}>
-                  <span className="text-5xl">{i % 3 === 0 ? '🎮' : i % 3 === 1 ? '🕹️' : '👾'}</span>
+                  <span className="text-6xl">{i % 3 === 0 ? '🎮' : i % 3 === 1 ? '🕹️' : '👾'}</span>
                 </div>
                 
                 {/* Content Section - Flex Grow */}
-                <div className="p-5 flex flex-col flex-grow">
+                <div className="p-6 flex flex-col flex-grow">
                   {/* Tag and Date - Aligned */}
-                  <div className="flex items-center gap-2 text-[8px] text-[rgb(var(--muted-foreground))] mb-4">
-                    <span className="px-2 py-1 bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))] whitespace-nowrap">
+                  <div className="flex items-center gap-3 text-base text-[rgb(var(--muted-foreground))] mb-5" style={{ fontFamily: '"VT323", monospace' }}>
+                    <span className="px-3 py-2 bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))] text-sm whitespace-nowrap" style={{ fontFamily: '"Press Start 2P", cursive' }}>
                       REVIEW
                     </span>
                     <span className="whitespace-nowrap">DEC 198{i}</span>
                   </div>
                   
                   {/* Title - Fixed Height */}
-                  <h3 className="text-xs font-bold text-[rgb(var(--foreground))] mb-3 leading-snug flex-grow">
+                  <h3 className="text-base font-bold text-[rgb(var(--foreground))] mb-4 leading-snug flex-grow">
                     THE LEGEND OF ZELDA: A LINK TO THE PAST
                   </h3>
                   
                   {/* Excerpt - Fixed Lines */}
-                  <p className="text-[8px] text-[rgb(var(--muted-foreground))] mb-4 leading-loose line-clamp-2">
+                  <p className="text-lg text-[rgb(var(--muted-foreground))] mb-5 leading-relaxed line-clamp-2" style={{ fontFamily: '"VT323", monospace' }}>
                     WHY THIS SNES CLASSIC STILL HOLDS UP TODAY...
                   </p>
                   
-                  {/* Author Section - Border Top - Fixed Alignment */}
-                  <div className="flex items-center gap-3 pt-4 mt-auto" style={{ borderTop: `4px solid rgb(var(--border))` }}>
-                    <div className="w-10 h-10 bg-[rgb(var(--secondary))] border-4 border-[rgb(var(--foreground))] flex items-center justify-center text-xs flex-shrink-0 font-bold">
+                  {/* Author Section - Border Top */}
+                  <div className="flex items-center gap-4 pt-5 mt-auto" style={{ borderTop: `4px solid rgb(var(--border))` }}>
+                    <div className="w-12 h-12 bg-[rgb(var(--secondary))] border-4 border-[rgb(var(--foreground))] flex items-center justify-center text-base flex-shrink-0 font-bold">
                       A
                     </div>
                     <div className="flex flex-col justify-center flex-grow">
-                      <div className="text-[8px] text-[rgb(var(--foreground))] font-bold leading-none mb-1">PLAYER ONE</div>
-                      <div className="text-[6px] text-[rgb(var(--muted-foreground))] leading-none">⏱ 5 MIN READ</div>
+                      <div className="text-base text-[rgb(var(--foreground))] font-bold leading-none mb-2" style={{ fontFamily: '"Press Start 2P", cursive' }}>PLAYER ONE</div>
+                      <div className="text-lg text-[rgb(var(--muted-foreground))] leading-none" style={{ fontFamily: '"VT323", monospace' }}>⏱ 5 MIN READ</div>
                     </div>
                   </div>
                 </div>
@@ -255,8 +255,8 @@ export default function HomePage() {
           </div>
           
           {/* View All Link - Centered */}
-          <div className="text-center mt-8">
-            <Link href="/posts" className="nes-btn nes-btn-primary text-xs inline-block">
+          <div className="text-center mt-12">
+            <Link href="/posts" className="nes-btn nes-btn-primary text-base inline-block">
               VIEW ALL POSTS →
             </Link>
           </div>
@@ -264,29 +264,29 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-[rgb(var(--muted))]">
+      <section className="py-20 bg-[rgb(var(--muted))]">
         <div className="container-retro">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="pixel-card p-8 sm:p-12 text-center"
+            className="pixel-card p-12 sm:p-16 text-center"
           >
-            <div className="text-4xl mb-4">🎯</div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[rgb(var(--foreground))] mb-4">
+            <div className="text-6xl mb-6">🎯</div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[rgb(var(--foreground))] mb-6">
               READY TO PRESS START?
             </h2>
-            <p className="text-[rgb(var(--muted-foreground))] text-xs mb-8 max-w-xl mx-auto leading-loose">
+            <p className="text-xl text-[rgb(var(--muted-foreground))] mb-10 max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
               JOIN OUR COMMUNITY OF RETRO GAMING ENTHUSIASTS
               <br />
               SHARE YOUR MEMORIES AND DISCOVER CLASSICS
             </p>
             <Link href="/register">
-              <button className="nes-btn nes-btn-primary text-sm">
+              <button className="nes-btn nes-btn-primary text-base">
                 CREATE FREE ACCOUNT
               </button>
             </Link>
-            <p className="text-[8px] text-[rgb(var(--muted-foreground))] mt-4">
+            <p className="text-base text-[rgb(var(--muted-foreground))] mt-6" style={{ fontFamily: '"VT323", monospace' }}>
               NO CREDIT CARD REQUIRED • FREE FOREVER
             </p>
           </motion.div>
@@ -294,15 +294,15 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t-4 border-[rgb(var(--border))] bg-[rgb(var(--background))] py-12">
+      <footer className="border-t-4 border-[rgb(var(--border))] bg-[rgb(var(--background))] py-16">
         <div className="container-retro">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
+          <div className="grid md:grid-cols-4 gap-10 mb-10">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-2xl">👾</span>
-                <span className="text-sm font-bold text-[rgb(var(--accent))]">RETRO GAMING</span>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-4xl">👾</span>
+                <span className="text-xl font-bold text-[rgb(var(--accent))]">RETRO GAMING</span>
               </div>
-              <p className="text-[8px] text-[rgb(var(--muted-foreground))] leading-loose">
+              <p className="text-lg text-[rgb(var(--muted-foreground))] leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
                 CELEBRATING THE GOLDEN AGE
                 <br />
                 OF VIDEO GAMES
@@ -315,13 +315,13 @@ export default function HomePage() {
               { title: 'FOLLOW', links: ['TWITTER', 'DISCORD', 'YOUTUBE'] },
             ].map((column) => (
               <div key={column.title}>
-                <h4 className="text-xs font-bold text-[rgb(var(--foreground))] mb-4">
+                <h4 className="text-base font-bold text-[rgb(var(--foreground))] mb-6">
                   {column.title}
                 </h4>
-                <ul className="space-y-2">
+                <ul className="space-y-3">
                   {column.links.map((link) => (
                     <li key={link}>
-                      <Link href="#" className="text-[8px] text-[rgb(var(--muted-foreground))] hover:text-[rgb(var(--accent))] no-underline hover:no-underline">
+                      <Link href="#" className="text-lg text-[rgb(var(--muted-foreground))] hover:text-[rgb(var(--accent))] no-underline hover:no-underline" style={{ fontFamily: '"VT323", monospace' }}>
                         {link}
                       </Link>
                     </li>
@@ -331,11 +331,11 @@ export default function HomePage() {
             ))}
           </div>
           
-          <div className="border-t-2 border-[rgb(var(--border))] pt-8 text-center">
-            <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
+          <div className="border-t-2 border-[rgb(var(--border))] pt-10 text-center">
+            <p className="text-lg text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>
               © 2026 RETRO GAMING BLOG. MADE WITH ❤️ FOR RETRO GAMERS.
             </p>
-            <p className="text-[6px] text-[rgb(var(--muted-foreground))] mt-2">
+            <p className="text-base text-[rgb(var(--muted-foreground))] mt-4" style={{ fontFamily: '"VT323", monospace' }}>
               PRESS START TO CONTINUE
             </p>
           </div>

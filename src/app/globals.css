@@ -3,58 +3,59 @@
 @tailwind utilities;
 
 :root {
-  /* Retro gaming color palette */
-  --background: 20 10 40;
-  --foreground: 255 255 230;
+  /* Retro gaming color palette - higher contrast */
+  --background: 15 10 30;
+  --foreground: 255 255 240;
   
-  --primary: 139 92 246;
-  --primary-foreground: 255 255 255;
+  --primary: 167 139 250;
+  --primary-foreground: 15 10 30;
   
-  --secondary: 236 72 153;
-  --secondary-foreground: 255 255 255;
+  --secondary: 249 115 22;
+  --secondary-foreground: 15 10 30;
   
   --accent: 34 211 238;
-  --accent-foreground: 20 10 40;
+  --accent-foreground: 15 10 30;
   
-  --muted: 40 30 70;
-  --muted-foreground: 167 139 250;
+  --muted: 48 38 81;
+  --muted-foreground: 200 190 255;
   
-  --destructive: 239 68 68;
-  --destructive-foreground: 255 255 255;
+  --destructive: 248 113 113;
+  --destructive-foreground: 15 10 30;
   
   --border: 88 28 135;
   --input: 88 28 135;
-  --ring: 139 92 246;
+  --ring: 167 139 250;
   
   --radius: 0;
   
   /* NES/SNES inspired colors */
-  --nes-red: 234 67 67;
-  --nes-green: 119 217 72;
-  --nes-blue: 52 101 164;
-  --nes-yellow: 248 184 0;
+  --nes-red: 248 113 113;
+  --nes-green: 134 239 172;
+  --nes-blue: 96 165 250;
+  --nes-yellow: 250 204 21;
   
   /* CRT effects */
-  --scanline: rgba(0, 0, 0, 0.1);
-  --glow: rgba(139, 92, 246, 0.5);
+  --scanline: rgba(0, 0, 0, 0.15);
+  --glow: rgba(167, 139, 250, 0.6);
 }
 
 @layer base {
   * {
-    border: 2px solid transparent;
+    border: 3px solid transparent;
   }
   
   body {
     background: rgb(var(--background));
     color: rgb(var(--foreground));
-    font-family: "Press Start 2P", cursive;
-    font-size: 8px;
-    line-height: 1.8;
+    font-family: "VT323", monospace;
+    font-size: 18px;
+    line-height: 1.6;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+    font-weight: 400;
   }
   
-  /* CRT scanline effect */
+  /* CRT scanline effect - lighter */
   body::before {
     content: "";
     position: fixed;
@@ -71,28 +72,29 @@
     );
     pointer-events: none;
     z-index: 9999;
-    opacity: 0.3;
+    opacity: 0.2;
   }
   
   /* Subtle CRT flicker */
   @keyframes crt-flicker {
-    0% { opacity: 0.97; }
+    0% { opacity: 0.95; }
     50% { opacity: 1; }
-    100% { opacity: 0.98; }
+    100% { opacity: 0.96; }
   }
   
   body {
-    animation: crt-flicker 0.15s infinite;
+    animation: crt-flicker 0.2s infinite;
   }
   
   h1, h2, h3, h4, h5, h6 {
     font-family: "Press Start 2P", cursive;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+    font-weight: 400;
   }
   
-  h1 { font-size: 24px; line-height: 1.4; }
-  h2 { font-size: 18px; line-height: 1.5; }
+  h1 { font-size: 20px; line-height: 1.5; }
+  h2 { font-size: 16px; line-height: 1.5; }
   h3 { font-size: 14px; line-height: 1.6; }
   
   a {
@@ -111,17 +113,17 @@
   /* Pixel border */
   .pixel-border {
     box-shadow: 
-      -4px 0 0 0 rgb(var(--border)),
-      4px 0 0 0 rgb(var(--border)),
-      0 -4px 0 0 rgb(var(--border)),
-      0 4px 0 0 rgb(var(--border));
-    margin: 4px;
+      -3px 0 0 0 rgb(var(--border)),
+      3px 0 0 0 rgb(var(--border)),
+      0 -3px 0 0 rgb(var(--border)),
+      0 3px 0 0 rgb(var(--border));
+    margin: 3px;
   }
   
   /* NES button style */
   .nes-btn {
     display: inline-block;
-    padding: 12px 20px;
+    padding: 14px 24px;
     background: rgb(var(--primary));
     color: rgb(var(--primary-foreground));
     border: 4px solid rgb(255 255 255);
@@ -130,7 +132,7 @@
       4px 4px 0 0 rgba(0,0,0,0.5);
     cursor: pointer;
     font-family: "Press Start 2P", cursive;
-    font-size: 10px;
+    font-size: 12px;
     transition: all 0.1s;
     image-rendering: pixelated;
   }
@@ -158,7 +160,7 @@
   
   .nes-btn-success {
     background: rgb(var(--nes-green));
-    color: rgb(20 10 40);
+    color: rgb(15 10 30);
   }
   
   .nes-btn-danger {
@@ -170,29 +172,29 @@
     background: rgb(var(--muted));
     border: 4px solid rgb(var(--border));
     box-shadow: 
-      inset -4px -4px 0 0 rgba(0,0,0,0.5),
+      inset -4px -4px 0 0 rgba(0,0,0,0.4),
       4px 4px 0 0 rgba(0,0,0,0.3);
     image-rendering: pixelated;
   }
   
-  /* Text glow effect */
+  /* Text glow effect - brighter */
   .text-glow {
     text-shadow: 
-      0 0 5px rgb(var(--glow)),
-      0 0 10px rgb(var(--glow)),
-      0 0 20px rgb(var(--glow));
+      0 0 8px rgb(var(--glow)),
+      0 0 15px rgb(var(--glow)),
+      0 0 25px rgb(var(--glow));
   }
   
   .text-glow-red {
     text-shadow: 
-      0 0 5px rgb(var(--nes-red)),
-      0 0 10px rgb(var(--nes-red));
+      0 0 8px rgb(var(--nes-red)),
+      0 0 15px rgb(var(--nes-red));
   }
   
   .text-glow-green {
     text-shadow: 
-      0 0 5px rgb(var(--nes-green)),
-      0 0 10px rgb(var(--nes-green));
+      0 0 8px rgb(var(--nes-green)),
+      0 0 15px rgb(var(--nes-green));
   }
   
   /* Scanline animation */
@@ -240,14 +242,14 @@
   .container-retro {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 20px;
   }
 }
 
 /* Custom scrollbar - pixel style */
 ::-webkit-scrollbar {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 ::-webkit-scrollbar-track {
@@ -274,4 +276,17 @@
 *:focus-visible {
   outline: 4px dashed rgb(var(--accent));
   outline-offset: 4px;
+}
+
+/* Better text contrast utilities */
+.text-contrast-high {
+  color: rgb(255 255 255);
+}
+
+.text-contrast-med {
+  color: rgb(230 230 255);
+}
+
+.text-contrast-low {
+  color: rgb(200 190 255);
 }

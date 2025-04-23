@@ -16,7 +16,7 @@ export default function HomePage() {
           {[...Array(50)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute w-1.5 h-1.5 bg-[rgb(var(--foreground))]"
+              className="absolute w-2 h-2 bg-[rgb(var(--foreground))]"
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
@@ -61,14 +61,22 @@ export default function HomePage() {
               className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
             >
               <Link href="/posts">
-                <button className="nes-btn nes-btn-primary text-base">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="nes-btn nes-btn-primary text-base"
+                >
                   ▶️ BROWSE GAMES
-                </button>
+                </motion.button>
               </Link>
               <Link href="/register">
-                <button className="nes-btn nes-btn-success text-base">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="nes-btn nes-btn-success text-base"
+                >
                   🎮 JOIN THE QUEST
-                </button>
+                </motion.button>
               </Link>
             </motion.div>
             
@@ -124,9 +132,9 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <Link href="/posts" className="pixel-card p-8 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
-                <div className="text-6xl mb-6 text-center">📖</div>
-                <h3 className="text-base font-bold text-[rgb(var(--accent))] mb-4 text-center">
+              <Link href="/posts" className="pixel-card p-8 block hover:scale-105 transition-transform no-underline hover:no-underline h-full group">
+                <div className="text-6xl mb-6 text-center group-hover:scale-110 transition-transform">📖</div>
+                <h3 className="text-base font-bold text-[rgb(var(--accent))] mb-4 text-center group-hover:text-[rgb(var(--primary))] transition-colors">
                   READ REVIEWS
                 </h3>
                 <p className="text-lg text-[rgb(var(--muted-foreground))] text-center leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
@@ -144,9 +152,9 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <Link href="/register" className="pixel-card p-8 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
-                <div className="text-6xl mb-6 text-center">✍️</div>
-                <h3 className="text-base font-bold text-[rgb(var(--secondary))] mb-4 text-center">
+              <Link href="/register" className="pixel-card p-8 block hover:scale-105 transition-transform no-underline hover:no-underline h-full group">
+                <div className="text-6xl mb-6 text-center group-hover:scale-110 transition-transform">✍️</div>
+                <h3 className="text-base font-bold text-[rgb(var(--secondary))] mb-4 text-center group-hover:text-[rgb(var(--secondary))] transition-colors">
                   WRITE ARTICLES
                 </h3>
                 <p className="text-lg text-[rgb(var(--muted-foreground))] text-center leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
@@ -164,9 +172,9 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              <Link href="/about" className="pixel-card p-8 block hover:scale-105 transition-transform no-underline hover:no-underline h-full">
-                <div className="text-6xl mb-6 text-center">👥</div>
-                <h3 className="text-base font-bold text-[rgb(var(--primary))] mb-4 text-center">
+              <Link href="/about" className="pixel-card p-8 block hover:scale-105 transition-transform no-underline hover:no-underline h-full group">
+                <div className="text-6xl mb-6 text-center group-hover:scale-110 transition-transform">👥</div>
+                <h3 className="text-base font-bold text-[rgb(var(--primary))] mb-4 text-center group-hover:text-[rgb(var(--accent))] transition-colors">
                   JOIN COMMUNITY
                 </h3>
                 <p className="text-lg text-[rgb(var(--muted-foreground))] text-center leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
@@ -183,7 +191,7 @@ export default function HomePage() {
       {/* Pixel Divider */}
       <div className="pixel-divider"></div>
 
-      {/* Recent Posts Preview - Aligned Cards */}
+      {/* Recent Posts Preview - Enhanced Cards with Hover Animations */}
       <section className="py-20">
         <div className="container-retro">
           <motion.div
@@ -200,7 +208,7 @@ export default function HomePage() {
             </p>
           </motion.div>
           
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-8">
             {[1, 2, 3].map((i) => (
               <motion.article
                 key={i}
@@ -208,46 +216,89 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="pixel-card flex flex-col h-full no-underline hover:no-underline"
+                whileHover={{ 
+                  y: -12,
+                  scale: 1.03,
+                  transition: { duration: 0.3 }
+                }}
+                className="pixel-card flex flex-col h-full no-underline hover:no-underline group cursor-pointer"
               >
-                {/* Image Section - Fixed Height */}
-                <div className={`h-56 ${
+                {/* Image Section - Fixed Height with animated overlay */}
+                <div className={`relative h-56 ${
                   i % 3 === 0 ? 'bg-[rgb(var(--primary))]' : 
                   i % 3 === 1 ? 'bg-[rgb(var(--secondary))]' : 
                   'bg-[rgb(var(--accent))]'
-                } flex items-center justify-center flex-shrink-0`}>
-                  <span className="text-6xl">{i % 3 === 0 ? '🎮' : i % 3 === 1 ? '🕹️' : '👾'}</span>
+                } flex items-center justify-center flex-shrink-0 overflow-hidden`}>
+                  {/* Animated pixel pattern overlay */}
+                  <div className="absolute inset-0 bg-grid-pattern opacity-20"></div>
+                  
+                  {/* Hover glow effect */}
+                  <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-300"></div>
+                  
+                  {/* Icon with bounce on hover */}
+                  <motion.span
+                    className="text-6xl relative z-10"
+                    whileHover={{ 
+                      scale: 1.2,
+                      rotate: [0, -10, 10, -10, 10, 0],
+                      transition: { duration: 0.4 }
+                    }}
+                  >
+                    {i % 3 === 0 ? '🎮' : i % 3 === 1 ? '🕹️' : '👾'}
+                  </motion.span>
+                  
+                  {/* Corner decorations */}
+                  <div className="absolute top-2 left-2 w-3 h-3 bg-[rgb(var(--foreground))] opacity-50"></div>
+                  <div className="absolute top-2 right-2 w-3 h-3 bg-[rgb(var(--foreground))] opacity-50"></div>
+                  <div className="absolute bottom-2 left-2 w-3 h-3 bg-[rgb(var(--foreground))] opacity-50"></div>
+                  <div className="absolute bottom-2 right-2 w-3 h-3 bg-[rgb(var(--foreground))] opacity-50"></div>
                 </div>
                 
                 {/* Content Section - Flex Grow */}
                 <div className="p-6 flex flex-col flex-grow">
                   {/* Tag and Date - Aligned */}
                   <div className="flex items-center gap-3 text-base text-[rgb(var(--muted-foreground))] mb-5" style={{ fontFamily: '"VT323", monospace' }}>
-                    <span className="px-3 py-2 bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))] text-sm whitespace-nowrap" style={{ fontFamily: '"Press Start 2P", cursive' }}>
+                    <motion.span
+                      className="px-3 py-2 bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))] text-sm whitespace-nowrap font-bold group-hover:bg-[rgb(var(--secondary))] transition-colors"
+                      style={{ fontFamily: '"Press Start 2P", cursive' }}
+                      whileHover={{ scale: 1.1 }}
+                    >
                       REVIEW
-                    </span>
-                    <span className="whitespace-nowrap">DEC 198{i}</span>
+                    </motion.span>
+                    <span className="whitespace-nowrap group-hover:text-[rgb(var(--accent))] transition-colors">DEC 198{i}</span>
                   </div>
                   
                   {/* Title - Fixed Height */}
-                  <h3 className="text-base font-bold text-[rgb(var(--foreground))] mb-4 leading-snug flex-grow">
+                  <h3 className="text-base font-bold text-[rgb(var(--foreground))] mb-4 leading-snug flex-grow group-hover:text-[rgb(var(--accent))] transition-colors">
                     THE LEGEND OF ZELDA: A LINK TO THE PAST
                   </h3>
                   
                   {/* Excerpt - Fixed Lines */}
-                  <p className="text-lg text-[rgb(var(--muted-foreground))] mb-5 leading-relaxed line-clamp-2" style={{ fontFamily: '"VT323", monospace' }}>
+                  <p className="text-xl text-[rgb(var(--muted-foreground))] mb-5 leading-relaxed line-clamp-2 group-hover:text-[rgb(var(--foreground))] transition-colors" style={{ fontFamily: '"VT323", monospace' }}>
                     WHY THIS SNES CLASSIC STILL HOLDS UP TODAY...
                   </p>
                   
                   {/* Author Section - Border Top */}
                   <div className="flex items-center gap-4 pt-5 mt-auto" style={{ borderTop: `4px solid rgb(var(--border))` }}>
-                    <div className="w-12 h-12 bg-[rgb(var(--secondary))] border-4 border-[rgb(var(--foreground))] flex items-center justify-center text-base flex-shrink-0 font-bold">
+                    <motion.div
+                      className="w-12 h-12 bg-[rgb(var(--secondary))] border-4 border-[rgb(var(--foreground))] flex items-center justify-center text-base flex-shrink-0 font-bold group-hover:scale-110 transition-transform"
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.4 }}
+                    >
                       A
-                    </div>
+                    </motion.div>
                     <div className="flex flex-col justify-center flex-grow">
-                      <div className="text-base text-[rgb(var(--foreground))] font-bold leading-none mb-2" style={{ fontFamily: '"Press Start 2P", cursive' }}>PLAYER ONE</div>
-                      <div className="text-lg text-[rgb(var(--muted-foreground))] leading-none" style={{ fontFamily: '"VT323", monospace' }}>⏱ 5 MIN READ</div>
+                      <div className="text-base text-[rgb(var(--foreground))] font-bold leading-none mb-2 group-hover:text-[rgb(var(--secondary))] transition-colors" style={{ fontFamily: '"Press Start 2P", cursive' }}>PLAYER ONE</div>
+                      <div className="text-xl text-[rgb(var(--muted-foreground))] leading-none group-hover:text-[rgb(var(--accent))] transition-colors" style={{ fontFamily: '"VT323", monospace' }}>⏱ 5 MIN READ</div>
                     </div>
+                    {/* Arrow icon that appears on hover */}
+                    <motion.div
+                      className="text-2xl text-[rgb(var(--accent))] opacity-0 group-hover:opacity-100 transition-opacity"
+                      initial={{ x: -10 }}
+                      whileHover={{ x: 0 }}
+                    >
+                      →
+                    </motion.div>
                   </div>
                 </div>
               </motion.article>
@@ -256,8 +307,14 @@ export default function HomePage() {
           
           {/* View All Link - Centered */}
           <div className="text-center mt-12">
-            <Link href="/posts" className="nes-btn nes-btn-primary text-base inline-block">
-              VIEW ALL POSTS →
+            <Link href="/posts">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="nes-btn nes-btn-primary text-base inline-block"
+              >
+                VIEW ALL POSTS →
+              </motion.button>
             </Link>
           </div>
         </div>
@@ -282,9 +339,13 @@ export default function HomePage() {
               SHARE YOUR MEMORIES AND DISCOVER CLASSICS
             </p>
             <Link href="/register">
-              <button className="nes-btn nes-btn-primary text-base">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="nes-btn nes-btn-primary text-base"
+              >
                 CREATE FREE ACCOUNT
-              </button>
+              </motion.button>
             </Link>
             <p className="text-base text-[rgb(var(--muted-foreground))] mt-6" style={{ fontFamily: '"VT323", monospace' }}>
               NO CREDIT CARD REQUIRED • FREE FOREVER
@@ -321,7 +382,7 @@ export default function HomePage() {
                 <ul className="space-y-3">
                   {column.links.map((link) => (
                     <li key={link}>
-                      <Link href="#" className="text-lg text-[rgb(var(--muted-foreground))] hover:text-[rgb(var(--accent))] no-underline hover:no-underline" style={{ fontFamily: '"VT323", monospace' }}>
+                      <Link href="#" className="text-lg text-[rgb(var(--muted-foreground))] hover:text-[rgb(var(--accent))] no-underline hover:no-underline transition-colors" style={{ fontFamily: '"VT323", monospace' }}>
                         {link}
                       </Link>
                     </li>

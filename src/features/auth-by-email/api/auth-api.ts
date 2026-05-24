@@ -9,7 +9,13 @@ import type { AuthError } from '../types'
 
 const API_BASE = '/api/auth'
 
-export async function login(data: LoginRequest): Promise<AuthResponse> {
+export const authApi = {
+  login,
+  register,
+  logout,
+}
+
+async function login(data: LoginRequest): Promise<AuthResponse> {
   const res = await fetch(`${API_BASE}/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

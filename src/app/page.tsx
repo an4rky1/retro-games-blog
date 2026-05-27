@@ -394,7 +394,7 @@ export default function HomePage() {
           
           <div className="border-t-2 border-[rgb(var(--border))] pt-10 text-center">
             <p className="text-lg text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>
-              © 2026 RETRO GAMING BLOG. MADE WITH ❤️ FOR RETRO GAMERS.
+              © RETRO GAMING BLOG. MADE WITH ❤️ FOR RETRO GAMERS.
             </p>
             <p className="text-base text-[rgb(var(--muted-foreground))] mt-4" style={{ fontFamily: '"VT323", monospace' }}>
               PRESS START TO CONTINUE

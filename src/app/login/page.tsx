@@ -201,7 +201,7 @@ export default function LoginPage() {
       <footer className="relative z-10 border-t-4 border-[rgb(var(--border))] bg-[rgb(var(--background))]/95 py-3">
         <div className="container-retro text-center">
           <p className="text-xs text-[rgb(var(--muted-foreground))] tracking-wider" style={{ fontFamily: '"Press Start 2P", cursive' }}>
-            © 2026 RETRO GAMING BLOG
+            © RETRO GAMING BLOG
             <span className="ml-2 inline-block w-2 h-4 bg-[rgb(var(--accent))] blink align-middle"></span>
           </p>
         </div>

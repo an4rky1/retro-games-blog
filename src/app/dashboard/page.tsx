@@ -222,7 +222,7 @@ export default function DashboardPage() {
       {/* Footer */}
       <footer className="border-t-4 border-[rgb(var(--border))] py-8">
         <div className="container-retro text-center text-[10px] text-[rgb(var(--muted-foreground))]">
-          © 2026 RETRO GAMING BLOG • GAME ON!
+          © RETRO GAMING BLOG • GAME ON!
         </div>
       </footer>
     </div>

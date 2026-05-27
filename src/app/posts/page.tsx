@@ -164,7 +164,7 @@ export default function PostsPage() {
       
       <footer className="border-t-4 border-[rgb(var(--border))] py-8">
         <div className="container-retro text-center text-[10px] text-[rgb(var(--muted-foreground))]">
-          © 2026 RETRO GAMING BLOG
+          © RETRO GAMING BLOG
         </div>
       </footer>
     </div>

@@ -1,7 +1,10 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
+import { motion } from "framer-motion"
 import { User } from "@/entities/user"
+import { Header } from "@/widgets/header"
 
 export default function ProfilePage() {
   const [user, setUser] = useState<User | null>(null)
@@ -46,55 +49,140 @@ export default function ProfilePage() {
     }
   }
   
-  if (loading) return <div>Loading...</div>
-  if (!user) return <div>Not authenticated</div>
+  if (loading) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+        <Header />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="text-center">
+            <div className="text-6xl mb-4 animate-pulse">⏳</div>
+            <p className="text-[11px] text-[rgb(var(--muted-foreground))] blink">LOADING PROFILE...</p>
+          </div>
+        </main>
+      </div>
+    )
+  }
+  
+  if (!user) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+        <Header />
+        <main className="flex-1 flex items-center justify-center p-4">
+          <div className="pixel-card p-12 text-center max-w-md w-full">
+            <div className="text-6xl mb-4">🔒</div>
+            <p className="text-[11px] text-[rgb(var(--muted-foreground))] mb-6 blink">ACCESS DENIED</p>
+            <Link href="/login">
+              <button className="nes-btn nes-btn-primary text-sm">
+                LOGIN TO CONTINUE
+              </button>
+            </Link>
+          </div>
+        </main>
+      </div>
+    )
+  }
   
   return (
-    <div className="container mx-auto px-4 py-8 max-w-2xl">
-      <h1 className="text-3xl font-bold mb-8">Profile</h1>
+    <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+      <Header />
       
-      <div className="border rounded-lg p-6">
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-600 mb-1">Email</label>
-          <p className="text-lg">{user.email}</p>
+      <main className="flex-1 py-12">
+        <div className="container-retro">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-12"
+          >
+            <div className="text-6xl mb-4">👤</div>
+            <h1 className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-2">
+              PLAYER PROFILE
+            </h1>
+            <p className="text-[11px] text-[rgb(var(--muted-foreground))]">
+              VIEW YOUR GAME STATS
+            </p>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="max-w-lg mx-auto pixel-card p-8"
+          >
+            {/* Email */}
+            <div className="mb-8">
+              <label className="block text-[11px] text-[rgb(var(--muted-foreground))] mb-2">
+                📧 EMAIL
+              </label>
+              <p className="text-base text-[rgb(var(--foreground))]">
+                {user.email}
+              </p>
+            </div>
+            
+            {/* Name */}
+            <div className="mb-8">
+              <label className="block text-[11px] text-[rgb(var(--muted-foreground))] mb-2">
+                🏷️ NAME
+              </label>
+              {editing ? (
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-sm px-3 py-3 focus:border-[rgb(var(--primary))] focus:outline-none"
+                  placeholder="ENTER YOUR NAME"
+                />
+              ) : (
+                <p className="text-base text-[rgb(var(--foreground))]">
+                  {user.name || "NOT SET"}
+                </p>
+              )}
+            </div>
+            
+            {/* Role */}
+            <div className="mb-8">
+              <label className="block text-[11px] text-[rgb(var(--muted-foreground))] mb-2">
+                🎮 ROLE
+              </label>
+              <p className="text-base text-[rgb(var(--foreground))] capitalize">
+                {user.role}
+              </p>
+            </div>
+            
+            {/* Actions */}
+            <div className="flex gap-4 justify-center">
+              {editing ? (
+                <>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={handleUpdate}
+                    className="nes-btn nes-btn-primary text-sm"
+                  >
+                    💾 SAVE
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setEditing(false)}
+                    className="nes-btn text-sm"
+                  >
+                    ❌ CANCEL
+                  </motion.button>
+                </>
+              ) : (
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setEditing(true)}
+                  className="nes-btn text-sm"
+                >
+                  ✏️ EDIT PROFILE
+                </motion.button>
+              )}
+            </div>
+          </motion.div>
         </div>
-        
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-600 mb-1">Name</label>
-          {editing ? (
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2 border rounded"
-            />
-          ) : (
-            <p className="text-lg">{user.name || "Not set"}</p>
-          )}
-        </div>
-        
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-600 mb-1">Role</label>
-          <p className="text-lg capitalize">{user.role}</p>
-        </div>
-        
-        <div className="flex gap-4">
-          {editing ? (
-            <>
-              <button onClick={handleUpdate} className="px-4 py-2 bg-blue-600 text-white rounded">
-                Save
-              </button>
-              <button onClick={() => setEditing(false)} className="px-4 py-2 border rounded">
-                Cancel
-              </button>
-            </>
-          ) : (
-            <button onClick={() => setEditing(true)} className="px-4 py-2 border rounded">
-              Edit Profile
-            </button>
-          )}
-        </div>
-      </div>
+      </main>
     </div>
   )
 }

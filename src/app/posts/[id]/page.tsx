@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from "react"
 import { useParams } from "next/navigation"
+import Link from "next/link"
 import { Post } from "@/entities/post"
+import { Header } from "@/widgets/header"
 
 export default function PostPage() {
   const params = useParams()
   const [post, setPost] = useState<Post | null>(null)
   const [loading, setLoading] = useState(true)
-  
+
   useEffect(() => {
     const fetchPost = async () => {
       try {
@@ -21,24 +23,66 @@ export default function PostPage() {
         setLoading(false)
       }
     }
-    
+
     fetchPost()
   }, [params.id])
-  
-  if (loading) return <div>Loading...</div>
-  if (!post) return <div>Post not found</div>
-  
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+        <Header />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="text-center">
+            <div className="text-6xl mb-4">🕹️</div>
+            <p className="font-vt323 text-xl text-[rgb(var(--foreground))] blink">LOADING...</p>
+          </div>
+        </main>
+      </div>
+    )
+  }
+
+  if (!post) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+        <Header />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="text-center">
+            <div className="text-6xl mb-4">❌</div>
+            <p className="font-vt323 text-xl text-[rgb(var(--foreground))]">POST NOT FOUND</p>
+            <div className="mt-6">
+              <Link href="/posts" className="nes-btn nes-btn-primary">
+                ← BACK TO POSTS
+              </Link>
+            </div>
+          </div>
+        </main>
+      </div>
+    )
+  }
+
   return (
-    <article className="container mx-auto px-4 py-8 max-w-3xl">
-      <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
-      <div className="text-gray-500 mb-8">
-        Published on {new Date(post.createdAt!).toLocaleDateString()}
-      </div>
-      <div className="prose max-w-none">
-        {post.content.split("\n").map((paragraph, i) => (
-          <p key={i} className="mb-4">{paragraph}</p>
-        ))}
-      </div>
-    </article>
+    <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+      <Header />
+      <main className="flex-1">
+        <div className="container-retro max-w-3xl mx-auto py-8 px-4">
+          <div className="mb-6">
+            <Link href="/posts" className="nes-btn nes-btn-primary">
+              ← BACK TO POSTS
+            </Link>
+          </div>
+          <article>
+            <h1 className="text-glow">{post.title}</h1>
+            <div className="text-sm text-[rgb(var(--muted-foreground))] font-vt323 mb-8">
+              Published on {new Date(post.createdAt!).toLocaleDateString()}
+            </div>
+            <div className="pixel-card p-8 font-vt323 text-lg leading-relaxed">
+              {post.content.split("\n").map((paragraph, i) => (
+                <p key={i} className="mb-4">{paragraph}</p>
+              ))}
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
   )
 }

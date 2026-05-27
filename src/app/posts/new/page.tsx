@@ -44,17 +44,17 @@ export default function NewPostPage() {
   }
   
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
       <Header />
       
       <main className="flex-1 py-8">
-        <div className="container mx-auto px-4 max-w-3xl">
+        <div className="container-retro">
           <div className="mb-8">
-            <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary mb-2 inline-block">
+            <Link href="/dashboard" className="text-sm text-[rgb(var(--accent))] font-bold hover:underline mb-2 inline-block">
               ← Back to Dashboard
             </Link>
-            <h1 className="text-3xl font-bold">Create New Post</h1>
-            <p className="text-muted-foreground">Share your thoughts with the world</p>
+            <h1 className="text-2xl font-bold text-[rgb(var(--accent))] text-glow">✍️ Create New Post</h1>
+            <p className="text-sm text-[rgb(var(--muted-foreground))] font-vt323">Share your thoughts with the world</p>
           </div>
           
           {error && (
@@ -89,23 +89,23 @@ export default function NewPostPage() {
               />
             </div>
             
-            <div className="flex items-center gap-4 p-4 rounded-lg border bg-card">
+            <div className="flex items-center gap-4 pixel-card p-6">
               <input
                 id="published"
                 type="checkbox"
                 checked={published}
                 onChange={(e) => setPublished(e.target.checked)}
-                className="h-4 w-4 rounded border-input"
+                className="h-4 w-4 border-input"
               />
               <div>
                 <Label htmlFor="published" className="font-medium">Publish immediately</Label>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[rgb(var(--muted-foreground))] font-vt323">
                   {published ? "Post will be visible to everyone" : "Post will be saved as draft"}
                 </p>
               </div>
             </div>
             
-            <div className="flex gap-4 pt-4 border-t">
+            <div className="flex gap-4 pt-4 border-t-4 border-[rgb(var(--border))]">
               <Button type="submit" disabled={loading} size="lg">
                 {loading ? "Publishing..." : published ? "Publish Post" : "Save Draft"}
               </Button>

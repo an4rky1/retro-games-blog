@@ -7,6 +7,29 @@ import { motion } from "framer-motion"
 import { authApi } from "@/features/auth-by-email"
 import { registerSchema, type RegisterInput } from "@/features/auth-by-email/model/auth-schema"
 
+function PixelStars() {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {[...Array(30)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute w-[3px] h-[3px] bg-[rgb(var(--foreground))]"
+          style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+          }}
+          animate={{ opacity: [0.2, 0.8, 0.2] }}
+          transition={{
+            duration: 2 + Math.random() * 3,
+            repeat: Infinity,
+            delay: Math.random() * 2,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
 export default function RegisterPage() {
   const [formData, setFormData] = useState<RegisterInput>({ email: "", password: "", name: "" })
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -38,34 +61,50 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[rgb(var(--background))]">
+    <div className="min-h-screen flex flex-col bg-[rgb(var(--background))] relative">
+      <PixelStars />
+
       {/* Header */}
-      <header className="border-b-4 border-[rgb(var(--border))] bg-[rgb(var(--background))]">
+      <header className="border-b-4 border-[rgb(var(--border))] bg-[rgb(var(--background))]/90 relative z-10">
         <div className="container-retro">
-          <div className="h-16 flex items-center justify-between py-4">
-            <Link href="/" className="flex items-center gap-3">
-              <span className="text-3xl">👾</span>
-              <span className="text-sm font-bold text-[rgb(var(--accent))]">RETRO GAMING</span>
+          <div className="h-20 flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-4 group">
+              <motion.span
+                className="text-4xl"
+                animate={{ y: [0, -3, 0] }}
+                transition={{ duration: 0.6, repeat: Infinity, repeatType: "reverse" }}
+              >
+                👾
+              </motion.span>
+              <span className="text-lg font-bold text-[rgb(var(--accent))] group-hover:text-glow transition-all">
+                RETRO GAMING
+              </span>
             </Link>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex items-center justify-center py-12">
-        <div className="container-retro">
-          <div className="max-w-md mx-auto">
-            {/* Title */}
+      <main className="flex-1 flex items-center justify-center py-12 relative z-10">
+        <div className="container-retro w-full">
+          <div className="max-w-xl mx-auto px-4">
+            {/* Title Section */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-center mb-8"
+              className="text-center mb-12"
             >
-              <div className="text-5xl mb-4">🎮</div>
-              <h1 className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-2">
+              <motion.div
+                className="text-8xl mb-6"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                🎮
+              </motion.div>
+              <h1 className="text-4xl sm:text-5xl font-bold text-[rgb(var(--accent))] text-glow mb-4 leading-tight">
                 INSERT COIN
               </h1>
-              <p className="text-sm text-[rgb(var(--muted-foreground))]">
+              <p className="text-xl text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>
                 CREATE YOUR ACCOUNT
               </p>
             </motion.div>
@@ -75,81 +114,108 @@ export default function RegisterPage() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2 }}
-              className="pixel-card p-6"
+              className="pixel-card p-8 sm:p-10"
             >
               {errors.root && (
-                <div className="mb-4 p-3 bg-[rgb(var(--nes-red))]/20 border-2 border-[rgb(var(--nes-red))] text-[rgb(var(--destructive-foreground))] text-sm leading-relaxed">
-                  {errors.root}
-                </div>
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="mb-6 p-4 bg-[rgb(var(--nes-red))]/20 border-2 border-[rgb(var(--nes-red))] text-sm leading-relaxed text-[rgb(var(--destructive-foreground))]"
+                >
+                  ⚠️ {errors.root}
+                </motion.div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Name Field */}
                 <div>
-                  <label htmlFor="name" className="block text-sm text-[rgb(var(--muted-foreground))] mb-2">
-                    PLAYER NAME
+                  <label htmlFor="name" className="block text-lg text-[rgb(var(--muted-foreground))] mb-3" style={{ fontFamily: '"VT323", monospace' }}>
+                    👤 PLAYER NAME
                   </label>
                   <input
                     id="name"
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-xs px-3 py-3 focus:border-[rgb(var(--primary))] focus:outline-none"
+                    className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-lg px-5 py-4 focus:border-[rgb(var(--primary))] focus:outline-none focus:text-glow transition-all placeholder:text-[rgb(var(--muted-foreground))]"
                     placeholder="Enter your name"
+                    style={{ fontFamily: '"VT323", monospace' }}
                   />
                   {errors.name && (
-                    <p className="text-xs text-[rgb(var(--destructive))] mt-1">{errors.name}</p>
+                    <motion.p
+                      initial={{ opacity: 0, y: -5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-sm text-[rgb(var(--destructive))] mt-2"
+                    >
+                      ⚠️ {errors.name}
+                    </motion.p>
                   )}
                 </div>
 
                 {/* Email Field */}
                 <div>
-                  <label htmlFor="email" className="block text-sm text-[rgb(var(--muted-foreground))] mb-2">
-                    EMAIL
+                  <label htmlFor="email" className="block text-lg text-[rgb(var(--muted-foreground))] mb-3" style={{ fontFamily: '"VT323", monospace' }}>
+                    📧 EMAIL
                   </label>
                   <input
                     id="email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-xs px-3 py-3 focus:border-[rgb(var(--primary))] focus:outline-none"
+                    className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-lg px-5 py-4 focus:border-[rgb(var(--primary))] focus:outline-none focus:text-glow transition-all placeholder:text-[rgb(var(--muted-foreground))]"
                     placeholder="player@retro.com"
+                    style={{ fontFamily: '"VT323", monospace' }}
                   />
                   {errors.email && (
-                    <p className="text-xs text-[rgb(var(--destructive))] mt-1">{errors.email}</p>
+                    <motion.p
+                      initial={{ opacity: 0, y: -5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-sm text-[rgb(var(--destructive))] mt-2"
+                    >
+                      ⚠️ {errors.email}
+                    </motion.p>
                   )}
                 </div>
 
                 {/* Password Field */}
                 <div>
-                  <label htmlFor="password" className="block text-sm text-[rgb(var(--muted-foreground))] mb-2">
-                    PASSWORD
+                  <label htmlFor="password" className="block text-lg text-[rgb(var(--muted-foreground))] mb-3" style={{ fontFamily: '"VT323", monospace' }}>
+                    🔑 PASSWORD
                   </label>
                   <input
                     id="password"
                     type="password"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-xs px-3 py-3 focus:border-[rgb(var(--primary))] focus:outline-none"
+                    className="w-full bg-[rgb(var(--background))] border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] text-lg px-5 py-4 focus:border-[rgb(var(--primary))] focus:outline-none focus:text-glow transition-all placeholder:text-[rgb(var(--muted-foreground))]"
                     placeholder="••••••••"
+                    style={{ fontFamily: '"VT323", monospace' }}
                   />
                   {errors.password && (
-                    <p className="text-xs text-[rgb(var(--destructive))] mt-1">{errors.password}</p>
+                    <motion.p
+                      initial={{ opacity: 0, y: -5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-sm text-[rgb(var(--destructive))] mt-2"
+                    >
+                      ⚠️ {errors.password}
+                    </motion.p>
                   )}
                 </div>
 
                 {/* Submit Button */}
-                <button
+                <motion.button
                   type="submit"
                   disabled={loading}
-                  className="w-full nes-btn nes-btn-success text-sm disabled:opacity-50 mt-6"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="w-full nes-btn nes-btn-success text-lg disabled:opacity-50 mt-8 py-4"
                 >
-                  {loading ? "CREATING..." : "START GAME"}
-                </button>
+                  {loading ? "⏳ CREATING..." : "🎮 START GAME"}
+                </motion.button>
               </form>
 
               {/* Terms */}
-              <p className="text-xs text-[rgb(var(--muted-foreground))] mt-4 text-center leading-loose">
+              <p className="text-sm text-[rgb(var(--muted-foreground))] mt-6 text-center leading-relaxed" style={{ fontFamily: '"VT323", monospace' }}>
                 BY CREATING AN ACCOUNT YOU AGREE TO OUR{" "}
                 <Link href="/terms" className="text-[rgb(var(--accent))] hover:underline">
                   TERMS OF SERVICE
@@ -166,11 +232,14 @@ export default function RegisterPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="text-center mt-6"
+              className="text-center mt-8"
             >
-              <p className="text-sm text-[rgb(var(--muted-foreground))]">
+              <p className="text-lg text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>
                 ALREADY HAVE AN ACCOUNT?{" "}
-                <Link href="/login" className="text-[rgb(var(--accent))] hover:underline">
+                <Link
+                  href="/login"
+                  className="text-[rgb(var(--accent))] hover:underline font-bold text-glow"
+                >
                   LOGIN
                 </Link>
               </p>
@@ -180,9 +249,11 @@ export default function RegisterPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t-4 border-[rgb(var(--border))] py-8">
-        <div className="container-retro text-center text-xs text-[rgb(var(--muted-foreground))]">
-          © 2026 RETRO GAMING BLOG
+      <footer className="border-t-4 border-[rgb(var(--border))] py-10 relative z-10">
+        <div className="container-retro text-center">
+          <p className="text-sm text-[rgb(var(--muted-foreground))]" style={{ fontFamily: '"VT323", monospace' }}>
+            © 2026 RETRO GAMING BLOG
+          </p>
         </div>
       </footer>
     </div>

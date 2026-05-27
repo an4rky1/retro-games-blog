@@ -16,7 +16,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     }
     
     const sizes = {
-      sm: "px-3 py-2 text-[8px]",
+      sm: "px-4 py-2.5 text-[10px]",
       md: "px-4 py-3 text-xs",
       lg: "px-6 py-4 text-sm",
     }

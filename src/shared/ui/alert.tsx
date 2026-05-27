@@ -10,9 +10,9 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     <div
       ref={ref}
       role="alert"
-      className={cn("relative w-full rounded-lg border p-4", {
-        "bg-background text-foreground": variant === "default",
-        "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive": variant === "destructive",
+      className={cn("relative w-full rounded-none border p-4", {
+        "bg-background text-foreground border-2 border-[rgb(var(--border))]": variant === "default",
+        "border-2 border-[rgb(var(--nes-red))] bg-[rgb(var(--nes-red))]/20 text-destructive": variant === "destructive",
       }, className)}
       {...props}
     />

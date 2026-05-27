@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { motion } from "framer-motion"
@@ -8,6 +8,8 @@ import { authApi } from "@/features/auth-by-email"
 import { registerSchema, type RegisterInput } from "@/features/auth-by-email/model/auth-schema"
 
 export default function RegisterPage() {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   const [formData, setFormData] = useState<RegisterInput>({ email: "", password: "", name: "" })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(false)
@@ -39,18 +41,20 @@ export default function RegisterPage() {
 
   return (
     <div className="h-screen flex flex-col bg-[rgb(var(--background))] relative overflow-hidden">
-      {/* Animated background pixels */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-[2px] h-[2px] bg-[rgb(var(--foreground))]"
-            style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
-            animate={{ opacity: [0.15, 0.6, 0.15] }}
-            transition={{ duration: 2 + Math.random() * 3, repeat: Infinity, delay: Math.random() * 2 }}
-          />
-        ))}
-      </div>
+      {/* Animated background pixels — only on client to avoid hydration mismatch */}
+      {mounted && (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {Array.from({ length: 20 }).map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-[2px] h-[2px] bg-[rgb(var(--foreground))]"
+              style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
+              animate={{ opacity: [0.15, 0.6, 0.15] }}
+              transition={{ duration: 2 + Math.random() * 3, repeat: Infinity, delay: Math.random() * 2 }}
+            />
+          ))}
+        </div>
+      )}
 
       {/* Compact Header */}
       <header className="relative z-10 border-b-4 border-[rgb(var(--border))] bg-[rgb(var(--background))]/95">

@@ -77,7 +77,7 @@ export default function DashboardPage() {
         <main className="flex-1 flex items-center justify-center">
           <div className="text-center">
             <div className="text-6xl mb-4 animate-pulse">⏳</div>
-            <p className="text-[8px] text-[rgb(var(--muted-foreground))] blink">LOADING...</p>
+            <p className="text-[11px] text-[rgb(var(--muted-foreground))] blink">LOADING...</p>
           </div>
         </main>
       </div>
@@ -100,7 +100,7 @@ export default function DashboardPage() {
             <h1 className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-2">
               WELCOME BACK, {user?.name?.toUpperCase() || "PLAYER ONE"}
             </h1>
-            <p className="text-[8px] text-[rgb(var(--muted-foreground))]">
+            <p className="text-[11px] text-[rgb(var(--muted-foreground))]">
               LEVEL {user?.role?.toUpperCase() || "USER"}
             </p>
           </motion.div>
@@ -115,17 +115,17 @@ export default function DashboardPage() {
             <div className="pixel-card p-6 text-center">
               <div className="text-4xl mb-2">📊</div>
               <div className="text-2xl font-bold text-[rgb(var(--primary))] text-glow mb-1">{stats.total}</div>
-              <div className="text-[8px] text-[rgb(var(--muted-foreground))]">TOTAL POSTS</div>
+              <div className="text-[11px] text-[rgb(var(--muted-foreground))]">TOTAL POSTS</div>
             </div>
             <div className="pixel-card p-6 text-center">
               <div className="text-4xl mb-2">✅</div>
               <div className="text-2xl font-bold text-[rgb(var(--nes-green))] text-glow mb-1">{stats.published}</div>
-              <div className="text-[8px] text-[rgb(var(--muted-foreground))]">PUBLISHED</div>
+              <div className="text-[11px] text-[rgb(var(--muted-foreground))]">PUBLISHED</div>
             </div>
             <div className="pixel-card p-6 text-center">
               <div className="text-4xl mb-2">📝</div>
               <div className="text-2xl font-bold text-[rgb(var(--nes-yellow))] text-glow mb-1">{stats.drafts}</div>
-              <div className="text-[8px] text-[rgb(var(--muted-foreground))]">DRAFTS</div>
+              <div className="text-[11px] text-[rgb(var(--muted-foreground))]">DRAFTS</div>
             </div>
           </motion.div>
 
@@ -161,7 +161,7 @@ export default function DashboardPage() {
             {posts.length === 0 ? (
               <div className="pixel-card p-12 text-center">
                 <div className="text-6xl mb-4">📭</div>
-                <p className="text-[8px] text-[rgb(var(--muted-foreground))] mb-4">
+                <p className="text-[11px] text-[rgb(var(--muted-foreground))] mb-4">
                   NO POSTS YET
                 </p>
                 <Link href="/posts/new">
@@ -185,28 +185,28 @@ export default function DashboardPage() {
                         <h3 className="text-xs font-bold text-[rgb(var(--foreground))] mb-1">
                           {post.title}
                         </h3>
-                        <p className="text-[6px] text-[rgb(var(--muted-foreground))]">
+                        <p className="text-[10px] text-[rgb(var(--muted-foreground))]">
                           {new Date(post.createdAt!).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={`px-2 py-1 text-[6px] ${
+                      <span className={`px-3 py-1 text-[9px] ${
                         post.published
                           ? 'bg-[rgb(var(--nes-green))] text-[rgb(var(--background))]'
                           : 'bg-[rgb(var(--nes-yellow))] text-[rgb(var(--background))]'
                       }`}>
                         {post.published ? "PUBLISHED" : "DRAFT"}
                       </span>
-                      <Link href={`/posts/${post.id}`} className="text-[6px] text-[rgb(var(--accent))] hover:underline">
+                      <Link href={`/posts/${post.id}`} className="text-[10px] text-[rgb(var(--accent))] hover:underline">
                         VIEW
                       </Link>
-                      <Link href={`/dashboard/posts/${post.id}/edit`} className="text-[6px] text-[rgb(var(--accent))] hover:underline">
+                      <Link href={`/dashboard/posts/${post.id}/edit`} className="text-[10px] text-[rgb(var(--accent))] hover:underline">
                         EDIT
                       </Link>
                       <button
                         onClick={() => handleDelete(post.id)}
-                        className="text-[6px] text-[rgb(var(--nes-red))] hover:underline"
+                        className="text-[10px] text-[rgb(var(--nes-red))] hover:underline"
                       >
                         DELETE
                       </button>
@@ -221,7 +221,7 @@ export default function DashboardPage() {
 
       {/* Footer */}
       <footer className="border-t-4 border-[rgb(var(--border))] py-8">
-        <div className="container-retro text-center text-[8px] text-[rgb(var(--muted-foreground))]">
+        <div className="container-retro text-center text-[10px] text-[rgb(var(--muted-foreground))]">
           © 2026 RETRO GAMING BLOG • GAME ON!
         </div>
       </footer>
@@ -243,16 +243,16 @@ function Header({ user, onLogout }: { user: User | null; onLogout: () => void })
             {user && (
               <>
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-[8px] font-bold">
+                  <div className="w-8 h-8 bg-[rgb(var(--secondary))] border-2 border-[rgb(var(--foreground))] flex items-center justify-center text-[11px] font-bold">
                     {user.name?.[0]?.toUpperCase() || user.email[0].toUpperCase()}
                   </div>
-                  <span className="text-[8px] text-[rgb(var(--muted-foreground))]">
+                  <span className="text-[11px] text-[rgb(var(--muted-foreground))]">
                     {user.name || user.email}
                   </span>
                 </div>
                 <button
                   onClick={onLogout}
-                  className="text-[8px] text-[rgb(var(--nes-red))] hover:underline"
+                  className="text-[11px] text-[rgb(var(--nes-red))] hover:underline"
                 >
                   LOGOUT
                 </button>

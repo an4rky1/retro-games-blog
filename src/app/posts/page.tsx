@@ -78,8 +78,8 @@ export default function PostsPage() {
               className="text-center py-12"
             >
               <div className="text-6xl mb-4">📭</div>
-              <p className="text-[rgb(var(--foreground))] text-sm mb-2">NO POSTS YET</p>
-              <p className="text-[rgb(var(--muted-foreground))] text-[8px] mb-6">BE THE FIRST TO WRITE ONE!</p>
+              <p className="text-[rgb(var(--foreground))] text-[11px] mb-2">NO POSTS YET</p>
+              <p className="text-[rgb(var(--muted-foreground))] text-[11px] mb-6">BE THE FIRST TO WRITE ONE!</p>
               <Link href="/posts/new">
                 <button className="nes-btn nes-btn-success text-xs">
                   + CREATE POST
@@ -105,16 +105,16 @@ export default function PostsPage() {
                       <span className="text-4xl">{index % 3 === 0 ? '🎮' : index % 3 === 1 ? '🕹️' : '👾'}</span>
                     </div>
                     <div className="p-4">
-                      <div className="flex items-center gap-2 text-[8px] text-[rgb(var(--muted-foreground))] mb-3">
+                      <div className="flex items-center gap-2 text-[10px] text-[rgb(var(--muted-foreground))] mb-3">
                         <span className="px-2 py-1 bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))]">
                           REVIEW
                         </span>
                         <span>{new Date(post.createdAt!).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</span>
                       </div>
-                      <h3 className="text-xs font-bold text-[rgb(var(--foreground))] mb-3 leading-snug line-clamp-2">
+                      <h3 className="text-[13px] font-bold text-[rgb(var(--foreground))] mb-3 leading-snug line-clamp-2">
                         {post.title}
                       </h3>
-                      <p className="text-[8px] text-[rgb(var(--muted-foreground))] mb-4 leading-loose line-clamp-3">
+                      <p className="text-[10px] text-[rgb(var(--muted-foreground))] mb-4 leading-loose line-clamp-3">
                         {post.content.substring(0, 100)}...
                       </p>
                       <div className="flex items-center gap-3 pt-4 mt-auto" style={{ borderTop: `4px solid rgb(var(--border))` }}>
@@ -122,8 +122,8 @@ export default function PostsPage() {
                           A
                         </div>
                         <div className="flex flex-col justify-center flex-grow">
-                          <div className="text-[8px] text-[rgb(var(--foreground))] font-bold leading-none mb-1">PLAYER ONE</div>
-                          <div className="text-[6px] text-[rgb(var(--muted-foreground))] leading-none">⏱ 5 MIN READ</div>
+                          <div className="text-[10px] text-[rgb(var(--foreground))] font-bold leading-none mb-1">PLAYER ONE</div>
+                          <div className="text-[9px] text-[rgb(var(--muted-foreground))] leading-none">⏱ 5 MIN READ</div>
                         </div>
                       </div>
                     </div>
@@ -163,7 +163,7 @@ export default function PostsPage() {
       </main>
       
       <footer className="border-t-4 border-[rgb(var(--border))] py-8">
-        <div className="container-retro text-center text-[8px] text-[rgb(var(--muted-foreground))]">
+        <div className="container-retro text-center text-[10px] text-[rgb(var(--muted-foreground))]">
           © 2026 RETRO GAMING BLOG
         </div>
       </footer>

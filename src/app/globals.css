@@ -48,8 +48,8 @@
     background: rgb(var(--background));
     color: rgb(var(--foreground));
     font-family: "VT323", monospace;
-    font-size: 18px;
-    line-height: 1.6;
+    font-size: 20px;
+    line-height: 1.7;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
     font-weight: 400;
@@ -93,9 +93,9 @@
     font-weight: 400;
   }
   
-  h1 { font-size: 20px; line-height: 1.5; }
-  h2 { font-size: 16px; line-height: 1.5; }
-  h3 { font-size: 14px; line-height: 1.6; }
+  h1 { font-size: 28px; line-height: 1.5; }
+  h2 { font-size: 22px; line-height: 1.6; }
+  h3 { font-size: 18px; line-height: 1.6; }
   
   a {
     color: rgb(var(--accent));

@@ -65,7 +65,7 @@ export default function RegisterPage() {
               <h1 className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-2">
                 INSERT COIN
               </h1>
-              <p className="text-[12px] text-[rgb(var(--muted-foreground))]">
+              <p className="text-sm text-[rgb(var(--muted-foreground))]">
                 CREATE YOUR ACCOUNT
               </p>
             </motion.div>
@@ -78,7 +78,7 @@ export default function RegisterPage() {
               className="pixel-card p-6"
             >
               {errors.root && (
-                <div className="mb-4 p-3 bg-[rgb(var(--nes-red))]/20 border-2 border-[rgb(var(--nes-red))] text-[rgb(var(--destructive-foreground))] text-[11px] leading-relaxed">
+                <div className="mb-4 p-3 bg-[rgb(var(--nes-red))]/20 border-2 border-[rgb(var(--nes-red))] text-[rgb(var(--destructive-foreground))] text-sm leading-relaxed">
                   {errors.root}
                 </div>
               )}
@@ -86,7 +86,7 @@ export default function RegisterPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Name Field */}
                 <div>
-                  <label htmlFor="name" className="block text-[11px] text-[rgb(var(--muted-foreground))] mb-2">
+                  <label htmlFor="name" className="block text-sm text-[rgb(var(--muted-foreground))] mb-2">
                     PLAYER NAME
                   </label>
                   <input
@@ -98,13 +98,13 @@ export default function RegisterPage() {
                     placeholder="Enter your name"
                   />
                   {errors.name && (
-                    <p className="text-[10px] text-[rgb(var(--destructive))] mt-1">{errors.name}</p>
+                    <p className="text-xs text-[rgb(var(--destructive))] mt-1">{errors.name}</p>
                   )}
                 </div>
 
                 {/* Email Field */}
                 <div>
-                  <label htmlFor="email" className="block text-[11px] text-[rgb(var(--muted-foreground))] mb-2">
+                  <label htmlFor="email" className="block text-sm text-[rgb(var(--muted-foreground))] mb-2">
                     EMAIL
                   </label>
                   <input
@@ -116,13 +116,13 @@ export default function RegisterPage() {
                     placeholder="player@retro.com"
                   />
                   {errors.email && (
-                    <p className="text-[10px] text-[rgb(var(--destructive))] mt-1">{errors.email}</p>
+                    <p className="text-xs text-[rgb(var(--destructive))] mt-1">{errors.email}</p>
                   )}
                 </div>
 
                 {/* Password Field */}
                 <div>
-                  <label htmlFor="password" className="block text-[11px] text-[rgb(var(--muted-foreground))] mb-2">
+                  <label htmlFor="password" className="block text-sm text-[rgb(var(--muted-foreground))] mb-2">
                     PASSWORD
                   </label>
                   <input
@@ -134,7 +134,7 @@ export default function RegisterPage() {
                     placeholder="••••••••"
                   />
                   {errors.password && (
-                    <p className="text-[10px] text-[rgb(var(--destructive))] mt-1">{errors.password}</p>
+                    <p className="text-xs text-[rgb(var(--destructive))] mt-1">{errors.password}</p>
                   )}
                 </div>
 
@@ -149,7 +149,7 @@ export default function RegisterPage() {
               </form>
 
               {/* Terms */}
-              <p className="text-[10px] text-[rgb(var(--muted-foreground))] mt-4 text-center leading-loose">
+              <p className="text-xs text-[rgb(var(--muted-foreground))] mt-4 text-center leading-loose">
                 BY CREATING AN ACCOUNT YOU AGREE TO OUR{" "}
                 <Link href="/terms" className="text-[rgb(var(--accent))] hover:underline">
                   TERMS OF SERVICE
@@ -168,7 +168,7 @@ export default function RegisterPage() {
               transition={{ delay: 0.4 }}
               className="text-center mt-6"
             >
-              <p className="text-[11px] text-[rgb(var(--muted-foreground))]">
+              <p className="text-sm text-[rgb(var(--muted-foreground))]">
                 ALREADY HAVE AN ACCOUNT?{" "}
                 <Link href="/login" className="text-[rgb(var(--accent))] hover:underline">
                   LOGIN
@@ -181,7 +181,7 @@ export default function RegisterPage() {
 
       {/* Footer */}
       <footer className="border-t-4 border-[rgb(var(--border))] py-8">
-        <div className="container-retro text-center text-[10px] text-[rgb(var(--muted-foreground))]">
+        <div className="container-retro text-center text-xs text-[rgb(var(--muted-foreground))]">
           © 2026 RETRO GAMING BLOG
         </div>
       </footer>

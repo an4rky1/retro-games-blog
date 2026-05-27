@@ -65,7 +65,7 @@ export default function LoginPage() {
               <h1 className="text-2xl font-bold text-[rgb(var(--accent))] text-glow mb-2">
                 PLAYER LOGIN
               </h1>
-              <p className="text-[12px] text-[rgb(var(--muted-foreground))] blink">
+              <p className="text-sm text-[rgb(var(--muted-foreground))] blink">
                 INSERT YOUR CREDENTIALS
               </p>
             </motion.div>
@@ -78,7 +78,7 @@ export default function LoginPage() {
               className="pixel-card p-6"
             >
               {errors.root && (
-                <div className="mb-4 p-3 bg-[rgb(var(--nes-red))]/20 border-2 border-[rgb(var(--nes-red))] text-[rgb(var(--destructive-foreground))] text-[11px] leading-relaxed">
+                <div className="mb-4 p-3 bg-[rgb(var(--nes-red))]/20 border-2 border-[rgb(var(--nes-red))] text-[rgb(var(--destructive-foreground))] text-sm leading-relaxed">
                   ⚠️ {errors.root}
                 </div>
               )}
@@ -86,7 +86,7 @@ export default function LoginPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Email Field */}
                 <div>
-                  <label htmlFor="email" className="block text-[11px] text-[rgb(var(--muted-foreground))] mb-2">
+                  <label htmlFor="email" className="block text-sm text-[rgb(var(--muted-foreground))] mb-2">
                     EMAIL
                   </label>
                   <input
@@ -98,13 +98,13 @@ export default function LoginPage() {
                     placeholder="player@retro.com"
                   />
                   {errors.email && (
-                    <p className="text-[10px] text-[rgb(var(--destructive))] mt-1">⚠️ {errors.email}</p>
+                    <p className="text-xs text-[rgb(var(--destructive))] mt-1">⚠️ {errors.email}</p>
                   )}
                 </div>
 
                 {/* Password Field */}
                 <div>
-                  <label htmlFor="password" className="block text-[11px] text-[rgb(var(--muted-foreground))] mb-2">
+                  <label htmlFor="password" className="block text-sm text-[rgb(var(--muted-foreground))] mb-2">
                     PASSWORD
                   </label>
                   <input
@@ -116,7 +116,7 @@ export default function LoginPage() {
                     placeholder="••••••••"
                   />
                   {errors.password && (
-                    <p className="text-[10px] text-[rgb(var(--destructive))] mt-1">⚠️ {errors.password}</p>
+                    <p className="text-xs text-[rgb(var(--destructive))] mt-1">⚠️ {errors.password}</p>
                   )}
                 </div>
 
@@ -132,7 +132,7 @@ export default function LoginPage() {
 
               {/* Extra Links */}
               <div className="mt-4 text-center">
-                <Link href="/forgot-password" className="text-[10px] text-[rgb(var(--muted-foreground))] hover:text-[rgb(var(--accent))]">
+                <Link href="/forgot-password" className="text-xs text-[rgb(var(--muted-foreground))] hover:text-[rgb(var(--accent))]">
                   FORGOT PASSWORD?
                 </Link>
               </div>
@@ -145,7 +145,7 @@ export default function LoginPage() {
               transition={{ delay: 0.4 }}
               className="text-center mt-6"
             >
-              <p className="text-[11px] text-[rgb(var(--muted-foreground))]">
+              <p className="text-sm text-[rgb(var(--muted-foreground))]">
                 NEW PLAYER?{" "}
                 <Link href="/register" className="text-[rgb(var(--accent))] hover:underline">
                   CREATE ACCOUNT
@@ -160,10 +160,10 @@ export default function LoginPage() {
               transition={{ delay: 0.5 }}
               className="pixel-card p-4 mt-8"
             >
-              <p className="text-[10px] text-[rgb(var(--muted-foreground))] text-center mb-2">
+              <p className="text-xs text-[rgb(var(--muted-foreground))] text-center mb-2">
                 🎯 DEMO CREDENTIALS
               </p>
-              <div className="text-[10px] text-[rgb(var(--foreground))] text-center leading-loose">
+              <div className="text-xs text-[rgb(var(--foreground))] text-center leading-loose">
                 EMAIL: demo@retro.com<br/>
                 PASSWORD: demo123
               </div>
@@ -174,7 +174,7 @@ export default function LoginPage() {
 
       {/* Footer */}
       <footer className="border-t-4 border-[rgb(var(--border))] py-8">
-        <div className="container-retro text-center text-[10px] text-[rgb(var(--muted-foreground))]">
+        <div className="container-retro text-center text-xs text-[rgb(var(--muted-foreground))]">
           © 2026 RETRO GAMING BLOG • PRESS START TO CONTINUE
         </div>
       </footer>

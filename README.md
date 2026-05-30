@@ -32,6 +32,36 @@ Full-stack blog platform with JWT authentication, full-text search, tags, and us
 | Scroll      | Lenis               |
 | Auth        | JWT (jose)          |
 
+## Project Structure
+
+```
+src/
+├── app/                  # Next.js App Router (pages, layout)
+│   ├── api/              # API routes
+│   ├── dashboard/
+│   ├── login/
+│   ├── posts/
+│   ├── profile/
+│   ├── register/
+│   ├── search/
+│   └── page.tsx
+├── db/                   # Database schema (Drizzle ORM)
+├── entities/             # Business entities
+│   ├── post/             # Post entity
+│   └── user/             # User entity
+├── features/             # User-facing features
+│   ├── auth-by-email/    # Email authentication
+│   ├── create-post/      # Post creation
+│   └── search/           # Search
+├── shared/               # Shared code
+│   ├── hooks/            # Shared hooks
+│   ├── lib/              # Shared utilities
+│   ├── types/            # Shared types
+│   └── ui/               # UI primitives
+└── widgets/              # Complex components
+    └── header/
+```
+
 ## Getting Started
 
 ```bash
